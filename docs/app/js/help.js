@@ -55,11 +55,12 @@ export function render(view) {
         <ol class="path">${PATH.map(([t, h]) => `<li><span>${esc(t)}</span><a class="chip" href="${h}">Hape</a></li>`).join('')}</ol>
       </section>
       <section class="panel">
-        <h2>Pesë pjesët</h2>
+        <h2>Gjashtë pjesët</h2>
         <dl class="parts">
           <div><dt>Akademia</dt><dd>Mësimet nga zero. Çdo fazë: Hyrja, Mëso, Provo, Testi.</dd></div>
-          <div><dt>Simulatori</dt><dd>Dhoma ku tërheq përçuesit L, N, PE, ngre siguresën dhe e kontrollon instalimin si elektricist.</dd></div>
+          <div><dt>Simulatori</dt><dd>Dhoma dhe tabela ku tërheq përçuesit L, N, PE, ndez rrymën, mat me multimetër e fazometër dhe e kontrollon instalimin si elektricist. Mund ta shohësh edhe si skemë me simbolet IEC 60617.</dd></div>
           <div><dt>Katalogu</dt><dd>Çdo pajisje (kabllo, siguresë, FID, prizë, WAGO…) me figurë, të dhëna teknike dhe gabimet e zakonshme.</dd></div>
+          <div><dt>Veglat</dt><dd>Kalkulatorë: rënia e tensionit, kablloja dhe siguresa, ligji i Ohmit, ngjyrat e përçuesve.</dd></div>
           <div><dt>Provimet</dt><dd>Rezultatet e testeve, yjet e misioneve dhe provimi final.</dd></div>
           <div><dt>Ndihma</dt><dd>Kjo faqe.</dd></div>
         </dl>
@@ -69,8 +70,8 @@ export function render(view) {
         <dl class="keys2">
           <div><dt><kbd>F1</kbd></dt><dd>Në Simulator, mbi një pajisje: hap faqen e saj në Katalog. Gjetkë: hap Ndihmën.</dd></div>
           <div><dt><kbd>Ctrl</kbd> + <kbd>K</kbd> ose <kbd>/</kbd></dt><dd>Hap Katalogun dhe kërkimin. (Ctrl + F mbetet kërkimi i shfletuesit.)</dd></div>
-          <div><dt><kbd>Esc</kbd> / klik i djathtë</dt><dd>Anulon përçuesin që po tërheq.</dd></div>
-          <div><dt>Klik mbi çelës</dt><dd>Ndez ose fik çelësin në dhomë.</dd></div>
+          <div><dt><kbd>Esc</kbd> / klik i djathtë</dt><dd>Anulon përçuesin që po tërheq ose matjen e nisur.</dd></div>
+          <div><dt>Klik mbi çelës</dt><dd>Ndez ose fik çelësin, siguresën ose FID-in.</dd></div>
           <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Mësimi i mëparshëm ose tjetri te "Mëso".</dd></div>
         </dl>
         <p class="muted small">Në telefon: prek një terminal, pastaj terminalin tjetër. Prek një pajisje për ta hapur në Katalog.</p>

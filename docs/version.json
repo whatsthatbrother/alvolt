@@ -1,11 +1,35 @@
 {
-  "version": "0.1.1",
+  "version": "0.2.0",
   "date": "2026-12-05",
   "windows": {
     "url": "download/AL-Simulator-Windows.zip",
     "size_mb": 3.6
   },
   "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-05",
+      "notes": {
+        "sq": [
+          "Instrumente në Simulator: multimetër (V~ me rrymë, Ω dhe bip pa rrymë) dhe fazometër.",
+          "Misioni 6: tabela e plotë – çelës kryesor, FID 30 mA, B10 dhe B16, shina N dhe PE. FID-i hidhet nëse neutrali merret para tij ose bashkohet me tokën.",
+          "Misioni 7: korridori me dy çelësa alternativë.",
+          "Misioni 8: diagnostikim me instrumente – neutral i këputur dhe rrjedhje në tokë.",
+          "Pamja 'Skema IEC 60617': e njëjta punë me simbole standarde dhe shenjat -Q1, -E1…",
+          "Seksioni i ri Veglat: rënia e tensionit, kablloja dhe siguresa, ligji i Ohmit, ngjyrat e përçuesve.",
+          "Progresi i vjetër ruhet: misionet e reja shtohen te i njëjti progres."
+        ],
+        "en": [
+          "Instruments in the simulator: multimeter (V~ when live, Ω and beep when off) and voltage tester.",
+          "Mission 6: a full board – main switch, 30 mA RCD, B10 and B16, N and PE bars. The RCD trips if the neutral is taken before it or joined to earth.",
+          "Mission 7: a corridor with two two-way switches.",
+          "Mission 8: fault finding with instruments – broken neutral and earth leakage.",
+          "'IEC 60617 diagram' view: the same work drawn with standard symbols and designations -Q1, -E1…",
+          "New Tools section: voltage drop, cable and breaker sizing, Ohm's law, conductor colours.",
+          "Existing progress is kept: new missions are added to the same save."
+        ]
+      }
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-05",

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 – 2026-12-05
+
+Web app and site (the Windows build is still 0.1).
+
+- Simulator instruments: multimeter (two probes; V~ when the supply is on, Ω/continuity when off, LED drivers read
+  OL, insulation faults ≈ 8 kΩ) and a voltage tester. Floating terminals take the potential they see through a lamp,
+  so a broken neutral reads 230 V N–PE at the lamp.
+- New devices: supply (TN-S), 2-pole main switch, RCD 30 mA, MCBs, N and PE busbars, two-way switch. Breakers, RCD
+  and switches are clicked to switch them; the RCD trips on imbalance (neutral before the RCD), N–PE downstream, or
+  earth leakage. Faults: broken conductor, luminaire insulation fault (replace it from the device bar).
+- Missions 6 (distribution board, phase 4), 7 (two-way corridor, phase 6), 8 (fault finding, phase 10). Mission 5
+  steps now use the instruments. Saves keep the `alsim.progress.v1` key and grow from 5 to 8 missions.
+- Toggle between the physical view and a circuit diagram with IEC 60617 symbols and IEC 81346-style designations.
+- New section Veglat: voltage drop (IEC 60364-5-52 Annex G, 3 % / 5 %), cable and MCB sizing (Tables B.52.2 /
+  B.52.4, methods A2/B2/C, Ib ≤ In ≤ Iz plus voltage drop), Ohm's law and power with the formula wheel, conductor
+  colours (HD 308 S2 and older conventions, with a safety warning for two-wire TN-C installations).
+- Landing page: sections for instruments/diagram and tools; roadmap shows phases with missions.
+
 ## 0.1.1 – 2026-12-05
 
 Web app and site only (the Windows build is still 0.1).

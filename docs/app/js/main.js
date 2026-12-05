@@ -1,16 +1,18 @@
 // AL Simulator web app: navigation, router and global shortcuts.
-import { store, icon } from './util.js';
+import { store, icon, MISSION_COUNT } from './util.js';
 import { go } from './nav.js';
 import * as academy from './academy.js';
 import * as simulator from './simulator.js';
 import * as catalog from './catalog.js';
 import * as exams from './exams.js';
+import * as tools from './tools.js';
 import * as help from './help.js';
 
 const SECTIONS = [
   { id: 'akademia', label: 'Akademia', sub: 'Mësimet nga zero', icon: 'academy', mod: academy },
   { id: 'simulatori', label: 'Simulatori', sub: 'Instalo vetë në dhomë', icon: 'sim', mod: simulator },
   { id: 'katalogu', label: 'Katalogu', sub: 'Pajisjet me figura', icon: 'catalog', mod: catalog },
+  { id: 'veglat', label: 'Veglat', sub: 'Kalkulatorë për elektricistë', icon: 'tools', mod: tools },
   { id: 'provimet', label: 'Provimet', sub: 'Testet dhe rezultatet', icon: 'exams', mod: exams },
   { id: 'ndihma', label: 'Ndihma', sub: 'Udhëzime dhe fjalori', icon: 'help', mod: help },
 ];
@@ -37,8 +39,8 @@ function progressHtml() {
   return `<h4>Progresi yt</h4>
     <div class="prow"><span>Akademia</span><b>${a} / 9 faza</b></div>
     <div class="bar"><i style="width:${(a / 9) * 100}%"></i></div>
-    <div class="prow"><span>Simulatori</span><b>★ ${st} / 15</b></div>
-    <div class="bar"><i style="width:${(st / 15) * 100}%"></i></div>
+    <div class="prow"><span>Simulatori</span><b>★ ${st} / ${MISSION_COUNT * 3}</b></div>
+    <div class="bar"><i style="width:${(st / (MISSION_COUNT * 3)) * 100}%"></i></div>
     <p class="keys"><kbd>F1</kbd> ndihmë <kbd>Ctrl</kbd>+<kbd>K</kbd> ose <kbd>/</kbd> kërko</p>`;
 }
 

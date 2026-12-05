@@ -1,6 +1,6 @@
 // Landing page: language switch, the live circuit demo, catalog rail, roadmap and release notes.
 import { ITEMS } from './app/js/content.js';
-import { ROADMAP } from './app/js/model.js';
+import { ROADMAP, MISSION_PHASE } from './app/js/model.js';
 
 const EN = {
   'nav.how': 'How it works', 'nav.catalog': 'Catalog', 'nav.download': 'Download',
@@ -28,7 +28,13 @@ const EN = {
   'p3.link': 'Try the first simulation',
   'cat.title': 'The catalog: know a device before you buy it',
   'cat.lead': '15 devices with a 3D picture, the shop name and the English name, technical data according to EN standards, how to recognise it and the most common mistakes.',
-  'road.title': 'Simulator roadmap: 10 phases', 'road.lead': 'Phase 1 is ready. Every new version adds a phase.',
+  'road.title': 'Simulator roadmap: 10 phases', 'road.lead': 'Marked phases have missions ready. Every new version adds more.',
+  'p4.title': 'Multimeter, voltage tester and IEC diagrams',
+  'p4.text': 'Measure the voltage between any two terminals, continuity with the power off, and find the live wire with a voltage tester. Wire a full board with main switch, 30 mA RCD, B10 and B16, or track down a broken neutral and an earth leakage. One click shows the same work as a diagram with IEC 60617 symbols.',
+  'p4.link': 'See the missions',
+  'p5.title': "The electrician's tools",
+  'p5.text': "Voltage drop according to IEC 60364-5-52, choosing cable and breaker from power and length, Ohm's law with the formula wheel, and conductor colours today and in old installations. Every result shows the formula too.",
+  'p5.link': 'Open the tools',
   'dl.title': 'Get AL Simulator',
   'dl.web': 'In the browser', 'dl.webt': 'Works on computers, tablets and phones. On a phone you can add it to the home screen and it opens like an app, even offline.',
   'dl.win': 'For Windows', 'dl.wint': 'A single program, no installation. Windows 10 and 11, 64-bit.', 'dl.winbtn': 'Download .zip',
@@ -102,7 +108,9 @@ function lists() {
   }).join('');
   document.getElementById('road').innerHTML = ROADMAP.map(([title, sub], i) => {
     const [t2, s2] = lang === 'en' ? ROAD_EN[i] : [title, sub];
-    return `<li class="${i === 0 ? 'now' : ''}"><span class="n">${i + 1}</span><b>${esc(t2)}</b><small>${esc(s2)}</small>${i === 0 ? `<em>${lang === 'en' ? 'Ready' : 'Gati'}</em>` : ''}</li>`;
+    const n = MISSION_PHASE.filter((p) => p === i).length;
+    const tag = !n ? '' : lang === 'en' ? (n === 1 ? '1 mission' : `${n} missions`) : (n === 1 ? '1 mision' : `${n} misione`);
+    return `<li class="${n ? 'now' : ''}"><span class="n">${i + 1}</span><b>${esc(t2)}</b><small>${esc(s2)}</small>${tag ? `<em>${tag}</em>` : ''}</li>`;
   }).join('');
 }
 

@@ -10,8 +10,13 @@ no manufacturer photos (catalog pictures are our own three.js renders).
 - `docs/app/js/content.js` holds lessons, quizzes and catalog data. It was generated from
   `desktop/src/academy_content.rs` and `desktop/src/catalog_data.rs`; when content changes, change both
   (or regenerate one from the other) so web and Windows stay the same.
-- `docs/app/js/model.js` is a 1:1 port of `desktop/src/sim_model.rs` + `sim_missions.rs` (circuit check,
-  missions, roadmap). Keep them in sync.
+- `docs/app/js/model.js`: missions 1–5 and the check started as a port of `desktop/src/sim_model.rs` +
+  `sim_missions.rs`. Since web 0.2 the web model is ahead (board devices, RCD logic, faults, instruments,
+  missions 6–8); port these to the desktop app before the next Windows release.
+- `docs/app/js/schematic.js` draws the IEC 60617 view; `docs/app/js/tools.js` holds the Veglat calculators
+  (tables and formulas cite their IEC clause in the code).
+- Progress lives in localStorage key `alsim.progress.v1` (`best[9]`, `stars[MISSION_COUNT]`). Never rename the key;
+  extend arrays instead.
 - Design tokens in `docs/assets/base.css` (light mode; conductor colours brown/blue/green-yellow are the
   brand band). Font: Archivo variable, self-hosted.
 

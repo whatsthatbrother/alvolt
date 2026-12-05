@@ -10,8 +10,11 @@ export const FINAL = 8;
 
 const KEY = 'alsim.progress.v1';
 
+export const MISSION_COUNT = 8;
+
+// same storage key as 0.1: older saves have 5 mission entries and are extended with zeros
 function blank() {
-  return { best: Array(9).fill(0), stars: Array(5).fill(0) };
+  return { best: Array(9).fill(0), stars: Array(MISSION_COUNT).fill(0) };
 }
 
 export const store = {
@@ -23,7 +26,7 @@ export const store = {
         const d = JSON.parse(raw);
         const b = blank();
         (d.best || []).slice(0, 9).forEach((v, i) => (b.best[i] = clampInt(v, 0, 100)));
-        (d.stars || []).slice(0, 5).forEach((v, i) => (b.stars[i] = clampInt(v, 0, 3)));
+        (d.stars || []).slice(0, MISSION_COUNT).forEach((v, i) => (b.stars[i] = clampInt(v, 0, 3)));
         this.data = b;
       }
     } catch (_) {
@@ -96,6 +99,9 @@ const P = {
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   download: '<path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 19.5h14"/>',
+  meter: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="5" width="7" height="4.5" rx="1"/><circle cx="12" cy="15" r="2.6"/>',
+  tester: '<path d="M4 20 15.5 8.5"/><path d="m14 4 6 6-3 3-6-6z"/><circle cx="18.5" cy="5.5" r="1.2"/>',
+  tools: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3L15 12l-3-3z"/>',
   star: '<path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/>',
 };
 
