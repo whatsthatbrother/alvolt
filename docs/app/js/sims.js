@@ -51,6 +51,21 @@ function status(msg, kind) {
   return `<div class="note ${kind}"><span>${esc(msg)}</span></div>`;
 }
 
+// ---------------------------------------------------------------- MCB trip model (IEC 60898-1, curve B, In ≤ 32 A)
+// Conventional non-tripping current 1,13 × In (no trip within 1 h), conventional tripping current 1,45 × In
+// (trip within 1 h), 2,55 × In trips in 1–60 s, curve B: no instantaneous trip below 3 × In, sure
+// instantaneous trip (< 0,1 s) at 5 × In.
+export function tripZone(i, inom) {
+  const r = i / inom;
+  if (r <= 1) return { z: 0, trips: false, time: 'nuk hidhet', kind: 'ok', msg: `${f(i, 1)} A ≤ ${inom} A: nën rrymën nominale, siguresa nuk hidhet.` };
+  if (r <= 1.13) return { z: 1, trips: false, time: 'nuk hidhet (> 1 orë)', kind: 'warn', msg: `Mbingarkesë e lehtë (${f(r, 2)} × In). Deri në 1,13 × In siguresa nuk hidhet as pas 1 ore – kablloja punon mbi rrymën nominale dhe ngrohet.` };
+  if (r <= 1.45) return { z: 2, trips: null, time: 'ndoshta, brenda 1 ore', kind: 'warn', msg: `Zona e pasigurt (${f(r, 2)} × In): mes 1,13 dhe 1,45 × In siguresa mund të hidhet ose jo brenda 1 ore. Te 1,45 × In standardi kërkon që të hidhet brenda 1 ore.` };
+  if (r < 2.55) return { z: 3, trips: true, time: 'brenda 1 ore (minuta)', kind: 'bad', msg: `Shkyçje termike me vonesë (${f(r, 2)} × In): bimetali nxehet dhe siguresa hidhet brenda 1 ore, zakonisht pas disa minutash.` };
+  if (r < 3) return { z: 4, trips: true, time: '1–60 sekonda', kind: 'bad', msg: `Shkyçje termike e shpejtë (${f(r, 2)} × In): te 2,55 × In siguresa hidhet brenda 1–60 sekondave.` };
+  if (r < 5) return { z: 5, trips: true, time: 'sekonda ose < 0,1 s', kind: 'bad', msg: `Zona magnetike e kurbës B (${f(r, 2)} × In): mes 3 dhe 5 × In mund të hidhet menjëherë nga bobina magnetike, ose pas pak sekondash nga pjesa termike.` };
+  return { z: 6, trips: true, time: '< 0,1 s', kind: 'bad', msg: `Shkyçje magnetike e menjëhershme (${f(r, 2)} × In ≥ 5 × In): siguresa B hidhet për më pak se 0,1 sekondë – si te një qark i shkurtër.` };
+}
+
 // ---------------------------------------------------------------- mount
 
 export function mountSim(el, phase) {
@@ -134,37 +149,45 @@ const APPL = [
 ];
 function sim2(el) {
   const on = [true, true, false, true, false, false, false, false, false, false];
-  let price = 0.1;
+  let price = 0.1, usePf = false;
+  const MOTOR = [3, 8, 9], PF = 0.85;
   el.innerHTML = `<div class="two">
       <fieldset class="panel slim"><legend>Pajisjet në qarkun me siguresë 16 A</legend>
         ${APPL.map((a, k) => `<label class="check"><input type="checkbox" data-k="${k}" ${on[k] ? 'checked' : ''}><span>${esc(a[0])}</span><small>${a[1]} W · ${String(a[2]).replace('.', ',')} orë/ditë</small></label>`).join('')}
       </fieldset>
       <div class="panel slim"><h3>Rezultati</h3><div id="s2"></div>
         <label class="price">Çmimi yt për kWh (shiko faturën) <span class="euro">€<input type="number" min="0" max="1" step="0.005" value="${price}" data-k="price"></span></label>
-        <p id="s2b" class="big"></p></div>
+        <p id="s2b" class="big"></p>
+        <label class="check inline pf"><input type="checkbox" data-k="pf"> Llogarit faktorin e fuqisë (cos φ ≈ 0,85) te pajisjet me motor</label>
+        <p class="muted small">Frigoriferi, kondicioneri dhe lavatriçja kanë motor. Rryma e tyre është pak më e madhe se P / 230: I = P / (230 × cos φ). Pajisjet me rezistencë (kazani, hekuri, ngrohësi) kanë cos φ ≈ 1.</p></div>
     </div>`;
   const draw = () => {
     const w = APPL.reduce((s, a, k) => s + (on[k] ? a[1] : 0), 0);
-    const amps = w / 230;
-    const kwh = APPL.reduce((s, a, k) => s + (on[k] ? (a[1] * a[2] * 30) / 1000 : 0), 0);
+    const amps = APPL.reduce((s, a, k) => s + (on[k] ? a[1] / (230 * (usePf && MOTOR.includes(k) ? PF : 1)) : 0), 0);
+    const kwh = Math.round(APPL.reduce((s, a, k) => s + (on[k] ? (a[1] * a[2] * 30) / 1000 : 0), 0) * 10) / 10;
     const maxa = 30, bw = 400, x16 = 10 + (bw * 16) / maxa;
     const col = amps > 16 ? C.bad : amps > 13 ? C.amber : C.ok;
-    let s = reading(10, 14, 'Fuqia totale', `${w.toFixed(0)} W`, C.amber) + reading(220, 14, 'Rryma (P / 230)', `${amps.toFixed(1).replace('.', ',')} A`, C.info);
+    let s = reading(10, 14, 'Fuqia totale', `${w.toFixed(0)} W`, C.amber) + reading(220, 14, usePf ? 'Rryma (me cos φ)' : 'Rryma (P / 230)', `${amps.toFixed(1).replace('.', ',')} A`, C.info);
     s += `<rect x="10" y="78" width="${bw}" height="18" rx="9" fill="${C.sunk}"/>`;
     if (amps > 0) s += `<rect x="10" y="78" width="${bw * Math.min(1, amps / maxa)}" height="18" rx="9" fill="${col}"/>`;
     s += ln(x16, 70, x16, 104, C.ink, 2) + tx(x16, 118, '16 A', { size: 13, anchor: 'middle', weight: 700 });
-    const [msg, kind] = amps > 20 ? ['Shumë mbi 16 A: siguresa hidhet shpejt.', 'bad']
-      : amps > 16 ? ['Mbi 16 A: siguresa hidhet pas pak kohe (mbingarkesë).', 'bad']
+    const tz = tripZone(amps, 16);
+    const [msg, kind] = amps > 16 ? [tz.msg, tz.kind]
       : amps > 13 ? ['Afër kufirit. Mos shto më pajisje të fuqishme.', 'warn']
       : ['Në rregull: qarku e përballon.', 'ok'];
     el.querySelector('#s2').innerHTML = svg(420, 128, s, 'Fuqia dhe rryma e qarkut') + status(msg, kind);
-    el.querySelector('#s2b').textContent = `Energjia në muaj: ${kwh.toFixed(0)} kWh · Kosto: rreth € ${(kwh * price).toFixed(2).replace('.', ',')}`;
+    el.querySelector('#s2b').textContent = `Energjia në muaj: ${f(kwh, 1)} kWh × € ${f(price, 3)} = € ${f(kwh * price, 2)}`;
   };
   el.addEventListener('input', (e) => {
     const k = e.target.dataset.k;
     if (k === 'price') price = Math.max(0, Math.min(1, Number(e.target.value) || 0));
+    else if (k === 'pf') usePf = e.target.checked;
     else if (k !== undefined) on[Number(k)] = e.target.checked;
     draw();
+  });
+  // write the clamped price back when the field is left
+  el.addEventListener('change', (e) => {
+    if (e.target.dataset.k === 'price') e.target.value = String(price);
   });
   draw();
 }
@@ -286,7 +309,8 @@ function sim5(el) {
       <label class="radio"><input type="radio" name="s5" value="1"> Në paralel</label>
       <span class="sep"></span>
       ${[0, 1, 2].map((k) => `<label class="check inline"><input type="checkbox" data-b="${k}"> Llamba ${k + 1} e djegur</label>`).join('')}
-    </div><div id="s5m"></div>`;
+    </div><div id="s5m"></div>
+    <p class="muted small">Modeli: secila llambë 100 W me fije (filament), pra rezistencë rreth 529 Ω (230² / 100). Llambat LED kanë brenda një ushqyes elektronik (driver) dhe nuk sillen si rezistencë e thjeshtë – në seri shpesh nuk ndizen fare ose dridhen.</p>`;
   const lampState = (cx, cy, b, v) => bulb(cx, cy, 26, b ? 0 : Math.pow(v / 230, 1.2)) +
     (b ? tx(cx, cy + 46, 'e djegur', { size: 13, anchor: 'middle', weight: 800, col: C.bad }) : tx(cx + 34, cy - 28, `${v.toFixed(0)} V`, { size: 13, col: C.muted }));
   const draw = () => {
@@ -331,7 +355,7 @@ function sim5(el) {
 function sim6(el) {
   let a = false, b = false, k = false, useK = false;
   el.innerHTML = `<div class="stage" id="s6"></div>
-    <div class="ctrls row"><button class="btn" data-z="a">Lëviz A</button><button class="btn" data-z="b">Lëviz B</button>
+    <div class="ctrls row"><button class="btn" data-z="a">Lëviz A</button><button class="btn" data-z="b">Lëviz B</button><button class="btn" data-z="k" hidden>Lëviz kryqëzuesin</button>
       <label class="check inline"><input type="checkbox" data-usek> Shto çelës kryqëzues (vendi i 3-të)</label></div>
     <div id="s6m"></div>`;
   const draw = () => {
@@ -373,7 +397,12 @@ function sim6(el) {
     else if (z.dataset.z === 'k' && useK) k = !k;
     draw();
   });
-  el.addEventListener('change', (e) => { if (e.target.hasAttribute('data-usek')) { useK = e.target.checked; draw(); } });
+  el.addEventListener('change', (e) => {
+    if (!e.target.hasAttribute('data-usek')) return;
+    useK = e.target.checked;
+    el.querySelector('button[data-z="k"]').hidden = !useK;
+    draw();
+  });
   draw();
 }
 
@@ -387,35 +416,44 @@ function sim7(el) {
       <label class="slider"><span>Fuqia e pajisjeve</span><input type="range" min="0" max="8000" step="100" value="${load}" data-k="load"><output></output></label>
       <div class="row"><span class="lbl">Kablloja</span><div class="seg" data-g="cab">${CABLES.map((c, k) => `<button data-v="${k}">${c[0]}</button>`).join('')}</div></div>
       <div class="row"><span class="lbl">Siguresa</span><div class="seg" data-g="brk">${BREAKERS.map((b, k) => `<button data-v="${k}">B${b}</button>`).join('')}</div></div>
-    </div><div id="s7m"></div>`;
+    </div><div id="s7m"></div><div id="s7c"></div>
+    <p class="muted small">Zonat sipas IEC 60898-1 (kurba B): deri 1,13 × In nuk hidhet brenda 1 ore · 1,45 × In hidhet brenda 1 ore · 2,55 × In brenda 1–60 s · 3–5 × In zona magnetike · nga 5 × In menjëherë (&lt; 0,1 s). Kapacitetet e kabllove janë të thjeshtuara.</p>`;
   const draw = () => {
     const i = load / 230, [cname, cap] = CABLES[cab], br = BREAKERS[brk];
-    const trips = i > br, oversized = br > cap, ratio = trips ? 0 : i / cap, heat = Math.min(1.6, Math.max(0, ratio));
+    const tz = tripZone(i, br);
+    const tripped = tz.trips === true;
+    const fast = tz.z >= 5;
+    // the cable heats while current flows; a fast trip stops it before it warms up
+    const heat = fast ? 0 : Math.min(1.6, Math.max(0, i / cap));
     const col = heat < 0.8 ? mix(C.ok, C.amber, heat / 0.8) : mix(C.amber, C.bad, (heat - 0.8) / 0.4);
     el.querySelector('[data-k="load"] + output').textContent = `${load} W`;
     el.querySelectorAll('[data-g="cab"] button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === cab));
     el.querySelectorAll('[data-g="brk"] button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === brk));
     const y = 110, bx = 80, x0 = 110, x1 = 710;
     let s = `<rect x="${bx - 30}" y="${y - 55}" width="60" height="110" rx="8" fill="${C.paper}" stroke="#c6cdd1" stroke-width="1.5"/>`;
-    s += `<rect x="${bx - 11}" y="${y + (trips ? 18 : -12) - 15}" width="22" height="30" rx="4" fill="${trips ? C.bad : '#2a2a2a'}"/>`;
+    s += `<rect x="${bx - 11}" y="${y + (tripped ? 18 : -12) - 15}" width="22" height="30" rx="4" fill="${tripped ? C.ok : C.bad}"/>`;
+    s += tx(bx, y + (tripped ? 18 : -12), tripped ? '0' : 'I', { size: 13, anchor: 'middle', weight: 800, col: '#fff' });
     s += tx(bx, y + 42, `B${br}`, { size: 13, anchor: 'middle', weight: 800 });
-    s += tx(bx, y - 70, trips ? 'U HODH' : 'Siguresa', { size: 13, anchor: 'middle', weight: 800, col: trips ? C.bad : C.muted });
-    s += ln(x0, y, x1, y, trips ? C.line : col, 6 + cab * 4);
+    s += tx(bx, y - 70, tripped ? 'U HODH' : tz.z === 2 ? 'Mund të hidhet' : 'Siguresa', { size: 13, anchor: 'middle', weight: 800, col: tripped ? C.bad : tz.z === 2 ? C.amber : C.muted });
+    s += ln(x0, y, x1, y, heat === 0 && fast ? C.line : col, 6 + cab * 4);
     if (heat > 1) {
       for (let k = 0; k < 8; k++) {
         const x = x0 + 40 + (k * (x1 - x0 - 80)) / 7;
         s += `<path class="heat" style="animation-delay:${(k % 4) * 0.25}s" d="M${x} ${y - 16} q 6 -8 0 -16 q -6 -8 0 -16" fill="none" stroke="${C.bad}" stroke-width="2.2" stroke-linecap="round"/>`;
       }
-      s += tx((x0 + x1) / 2, y + 36, 'KABLLOJA PO NXEHET TEPËR', { size: 15, anchor: 'middle', weight: 800, col: C.bad });
+      s += tx((x0 + x1) / 2, y + 36, `KABLLOJA NXEHET: ${f(i, 1)} A në një kabllo që mban rreth ${cap} A`, { size: 15, anchor: 'middle', weight: 800, col: C.bad });
     } else s += tx((x0 + x1) / 2, y + 36, `kabllo ${cname} (mban rreth ${cap} A)`, { size: 14, anchor: 'middle', col: C.muted });
+    s += tx((x0 + x1) / 2, y - 34, `Koha e hedhjes: ${tz.time}`, { size: 14, anchor: 'middle', weight: 700, col: tz.kind === 'ok' ? C.ok : tz.kind === 'warn' ? C.amber : C.bad });
     s += `<rect x="${x1 + 10}" y="${y - 45}" width="130" height="90" rx="10" fill="${C.sunk}" stroke="${C.line}"/>`;
-    s += tx(x1 + 75, y - 12, `${load} W`, { size: 18, anchor: 'middle', weight: 800 }) + tx(x1 + 75, y + 16, `${i.toFixed(1).replace('.', ',')} A`, { size: 15, anchor: 'middle', col: C.info });
+    s += tx(x1 + 75, y - 12, `${load} W`, { size: 18, anchor: 'middle', weight: 800 }) + tx(x1 + 75, y + 16, `${f(i, 1)} A · ${f(i / br, 2)} × In`, { size: 14, anchor: 'middle', col: C.info });
     el.querySelector('#s7').innerHTML = svg(900, 210, s, 'Kablloja dhe siguresa');
-    el.querySelector('#s7m').innerHTML = oversized && i > cap
-      ? status('RREZIK ZJARRI: siguresa është më e madhe se sa mban kablloja. Kablloja nxehet brenda murit dhe siguresa nuk hidhet!', 'bad')
-      : trips ? status('Siguresa u hodh (mbingarkesë). Mirë – e mbrojti kabllon. Zgjidhja: ndaje ngarkesën në më shumë qarqe.', 'info')
-      : oversized ? status('Kujdes: tani punon, por siguresa është më e madhe se kablloja. Nëse shton ngarkesë, kablloja nxehet para se siguresa të hidhet.', 'warn')
-      : status('Në rregull: kablloja mban më shumë se siguresa, dhe rryma është nën kufirin e siguresës.', 'ok');
+    el.querySelector('#s7m').innerHTML = status(tz.msg, tz.kind === 'bad' && tripped ? 'info' : tz.kind);
+    let cmsg, ckind;
+    if (br > cap && i > cap) { cmsg = `RREZIK ZJARRI: siguresa B${br} është më e madhe se sa mban kablloja ${cname} (rreth ${cap} A). Kablloja mbingarkohet brenda murit dhe siguresa nuk e mbron në kohë.`; ckind = 'bad'; }
+    else if (br > cap) { cmsg = `Kujdes: tani punon, por B${br} është më e madhe se kablloja ${cname} (rreth ${cap} A). Rregulli: In e siguresës ≤ rryma që mban kablloja.`; ckind = 'warn'; }
+    else if (i > cap && !fast) { cmsg = `Kablloja është mbi kufi, por siguresa është zgjedhur saktë (B${br} ≤ ${cap} A): mbingarkesa e gjatë e hedh para se izolimi të dëmtohet.`; ckind = 'warn'; }
+    else { cmsg = `Kablloja ${cname} dhe siguresa B${br} përputhen: siguresa e mbron kabllon.`; ckind = 'ok'; }
+    el.querySelector('#s7c').innerHTML = status(cmsg, ckind);
   };
   el.addEventListener('input', (e) => { if (e.target.dataset.k === 'load') { load = Number(e.target.value); draw(); } });
   el.addEventListener('click', (e) => {
@@ -437,7 +475,8 @@ function sim8(el) {
       <label class="check inline"><input type="checkbox" data-k="rcd" checked> Ka FID 30 mA</label>
       <label class="check inline"><input type="checkbox" data-k="fault"> Izolimi u prish (defekt)</label>
       <label class="check inline"><input type="checkbox" data-k="touch"> Dikush e prek lavatriçen</label>
-    </div><div id="s8m"></div>`;
+    </div><div id="s8m"></div>
+    <p class="muted small">30 mA është rryma e diferencës që e hedh FID-in (IΔn), jo koha. Koha e hedhjes sipas IEC 61008-1: ≤ 300 ms kur diferenca është 30 mA, ≤ 40 ms kur është 150 mA (5 × IΔn).</p>`;
   const draw = () => {
     const { earth, rcd, fault, touch } = st;
     const tripped = fault && rcd && (earth || touch);
@@ -474,7 +513,7 @@ function sim8(el) {
     const [msg, kind] = !fault ? ['Gjithçka normale. Trupi i lavatriçes ka 0 V. Aktivizo "Izolimi u prish" për të parë çfarë ndodh.', 'ok']
       : earth && rcd ? ['FID-i u hodh menjëherë: rryma iku nëpër tokë. Lavatriçja u fik dhe askush nuk rrezikohet. Kjo është mbrojtja më e mirë.', 'ok']
       : earth ? ['Rryma e defektit ikën nëpër tokë. Nëse defekti është i fortë, siguresa automatike hidhet. Nëse është i dobët, mund të mbetet tension i rrezikshëm pa u hedhur asgjë. Prandaj duhet edhe FID.', 'warn']
-      : rcd && touch ? ['Të godet rryma, por FID-i e ndërpret brenda rreth 30 ms. E ndien goditjen, por zakonisht shpëton. FID-i të shpëtoi jetën.', 'warn']
+      : rcd && touch ? ['Të godet rryma, por FID-i e ndërpret: hidhet kur diferenca arrin 30 mA (IΔn), dhe sipas IEC 61008-1 brenda ≤ 300 ms në 30 mA ose ≤ 40 ms në 150 mA (5 × IΔn). E ndien goditjen, por zakonisht shpëton.', 'warn']
       : rcd ? ['Trupi i lavatriçes ka 230 V dhe ende asgjë nuk është hedhur. Rreziku pret dikë që ta prekë (atëherë FID-i hidhet).', 'warn']
       : touch ? ['RREZIK VDEKJEJE: rryma kalon nëpër trupin e personit dhe asgjë nuk e ndërpret. As tokë, as FID.', 'bad']
       : ['Trupi i lavatriçes ka 230 V. Kushdo që e prek rrezikon jetën. Pa tokë dhe pa FID nuk ka asnjë mbrojtje.', 'bad'];

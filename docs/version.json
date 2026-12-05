@@ -1,11 +1,35 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "date": "2026-12-05",
   "windows": {
     "url": "download/AL-Simulator-Windows.zip",
     "size_mb": 3.6
   },
   "releases": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-05",
+      "notes": {
+        "sq": [
+          "Siguresa sipas konventës: e kuqe me I kur është lart, e gjelbër me 0 kur është poshtë.",
+          "Simulimi i kabllos dhe siguresës ndjek zonat e IEC 60898-1 (1,13 / 1,45 / 2,55 / 3–5 × In), me kohën e hedhjes.",
+          "FID: dallimi mes 30 mA (IΔn) dhe kohës së hedhjes (≤ 300 ms / ≤ 40 ms sipas IEC 61008-1).",
+          "Ndriçuesi në simulator është metalik i Klasës I, me shpjegim Klasa I / Klasa II.",
+          "Butonat e simulatorit janë gjithmonë të dukshëm mbi dhomë; mesazhet nuk e mbulojnë më qarkun.",
+          "Kërkimi në katalog: Ctrl+K ose /. Ctrl+F mbetet i shfletuesit.",
+          "cos φ te pajisjet me motor, presje dhjetore kudo në shqip dhe disa rregullime të tjera."
+        ],
+        "en": [
+          "Breaker colours follow the usual convention: red with I when on, green with 0 when off.",
+          "The cable and breaker simulation follows the IEC 60898-1 zones (1.13 / 1.45 / 2.55 / 3–5 × In) with trip times.",
+          "RCD: 30 mA (IΔn) explained separately from trip time (≤ 300 ms / ≤ 40 ms per IEC 61008-1).",
+          "The simulator luminaire is a metal Class I fitting, with a Class I / Class II explanation.",
+          "Simulator controls always visible above the room; messages no longer cover the circuit.",
+          "Catalog search: Ctrl+K or /. Ctrl+F stays the browser's own find.",
+          "Power factor for motor appliances, decimal commas throughout the Albanian text and smaller fixes."
+        ]
+      }
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-05",

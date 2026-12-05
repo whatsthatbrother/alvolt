@@ -9,7 +9,7 @@ const EN = {
   'hero.lead': 'From the first volt to the RCD: short lessons, simulations, a room where you run live, neutral and earth yourself, and a catalog that shows you every cable, breaker and socket.',
   'hero.meta': 'Lessons in Albanian · no account · progress stays on your device',
   'demo.title': 'Try it: click the switch', 'demo.off': 'Light: off', 'demo.on': 'Light: on',
-  'demo.panel': 'Panel', 'demo.switch': 'Switch', 'demo.lamp': 'Lamp',
+  'demo.panel': 'Panel', 'demo.on1': 'on (I)', 'demo.switch': 'Switch', 'demo.lamp': 'Lamp',
   'demo.note0': 'The switch breaks the live conductor (brown). Neutral (blue) and earth (green-yellow) go straight to the lamp.',
   'demo.note1': 'Current flows: live through the switch to the lamp, back through the neutral. Earth carries nothing – it is there for a fault.',
   'how.title': 'Every phase has four steps',
@@ -55,6 +55,7 @@ function setLang(l) {
   try { localStorage.setItem('alsim.lang', lang); } catch (_) { /* ignore */ }
   demoText();
   news();
+  lists();
 }
 
 // ---------------------------------------------------------------- the live demo
@@ -82,10 +83,28 @@ sw.classList.add('hint-pulse');
 
 // ---------------------------------------------------------------- catalog rail and roadmap
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-document.getElementById('rail').innerHTML = ITEMS.map((it) =>
-  `<a href="app/#/katalogu/${it.id}"><img src="assets/katalog/${it.id}.jpg" alt="" loading="lazy" width="900" height="640"><span>${esc(it.name)}</span><small>${esc(it.en)}</small></a>`).join('');
-document.getElementById('road').innerHTML = ROADMAP.map(([title, sub], i) =>
-  `<li class="${i === 0 ? 'now' : ''}"><span class="n">${i + 1}</span><b>${esc(title)}</b><small>${esc(sub)}</small>${i === 0 ? '<em>Gati · Ready</em>' : ''}</li>`).join('');
+const ROAD_EN = [
+  ['First connection', 'Run L, N and PE, switch the breaker on and test'],
+  ['Placing the devices', 'Sockets, switches and lights: where and how high'],
+  ['Cables', 'Type, cross-section, length and cost'],
+  ['The distribution board', 'B10/B16 breakers, circuits and labels'],
+  ['RCDs and protection', '30 mA RCD, RCBO, SPD and faults'],
+  ['Advanced switching', 'Two-way, intermediate, double, relays'],
+  ['Appliances and load', 'Water heater, washing machine, AC, overload'],
+  ['The whole house', 'Several rooms, kitchen and bathroom'],
+  ['Three-phase', '400 V, the cooker and balancing the phases'],
+  ['Faults and the exam', 'Find faults with a multimeter – final exam'],
+];
+function lists() {
+  document.getElementById('rail').innerHTML = ITEMS.map((it) => {
+    const [title, sub] = lang === 'en' ? [it.en, it.name] : [it.name, it.en];
+    return `<a href="app/#/katalogu/${it.id}"><img src="assets/katalog/${it.id}.jpg" alt="" loading="lazy" width="900" height="640"><span>${esc(title)}</span><small>${esc(sub)}</small></a>`;
+  }).join('');
+  document.getElementById('road').innerHTML = ROADMAP.map(([title, sub], i) => {
+    const [t2, s2] = lang === 'en' ? ROAD_EN[i] : [title, sub];
+    return `<li class="${i === 0 ? 'now' : ''}"><span class="n">${i + 1}</span><b>${esc(t2)}</b><small>${esc(s2)}</small>${i === 0 ? `<em>${lang === 'en' ? 'Ready' : 'Gati'}</em>` : ''}</li>`;
+  }).join('');
+}
 
 // ---------------------------------------------------------------- release notes (version.json)
 function news() {
@@ -101,6 +120,7 @@ fetch('version.json', { cache: 'no-cache' })
   .then((j) => { release = j; document.getElementById('winlink').href = j.windows.url; news(); })
   .catch(() => {});
 
+lists();
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 let saved = 'sq';
 try { saved = localStorage.getItem('alsim.lang') || 'sq'; } catch (_) { /* ignore */ }

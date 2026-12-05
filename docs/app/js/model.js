@@ -5,7 +5,7 @@ export const KIND = {
   Panel: { size: [130, 96], terms: ['L', 'N', 'PE'], name: 'Tabela me siguresë automatike', catalog: 'mcb' },
   JBox: { size: [150, 54], terms: ['1', '2', '3', '4', '5'], name: 'Kutia shpërndarëse me lidhëse WAGO', catalog: 'jbox' },
   Switch: { size: [62, 62], terms: ['L', '1'], name: 'Çelës i thjeshtë', catalog: 'wallswitch' },
-  Lamp: { size: [70, 62], terms: ['L', 'N', 'PE'], name: 'Llambë LED E27', catalog: 'ledbulb' },
+  Lamp: { size: [70, 62], terms: ['L', 'N', 'PE'], name: 'Ndriçues metalik (Klasa I) me llambë LED E27', catalog: 'ledbulb' },
   Socket: { size: [70, 62], terms: ['L', 'N', 'PE'], name: 'Prizë Schuko', catalog: 'schuko' },
 };
 
@@ -84,7 +84,7 @@ export function check(comps, wires, goals) {
   const allClosed = nets(comps, wires, () => true);
   const allOpen = nets(comps, wires, () => false);
   if (isShort(allClosed) || isShort(allOpen)) err('Qark i shkurtër: faza (L) është e lidhur drejtpërdrejt me neutralin ose me tokën. Siguresa do të hidhej menjëherë.');
-  if (allClosed.srcNet(1) === allClosed.srcNet(2)) err('Neutrali (N) dhe toka (PE) janë bashkuar pas tabelës. Kjo nuk lejohet: FID-i do të hidhej dhe toka mund të marrë rrymë.');
+  if (allClosed.srcNet(1) === allClosed.srcNet(2)) err('Neutrali (N) dhe toka (PE) janë bashkuar pas tabelës. Në sistemin TN-S ato ndahen në hyrje të shtëpisë dhe nuk bashkohen më: rryma e kthimit do të kalonte edhe nëpër tokë dhe trupat metalikë, dhe një FID (nëse ka) do të hidhej.');
 
   for (const g of goals) {
     if (g.type === 'LampOn') {
@@ -117,7 +117,7 @@ export function check(comps, wires, goals) {
   const n = nets(comps, wires, () => true);
   comps.forEach((c, i) => {
     if (c.kind === 'Lamp' || c.kind === 'Socket') {
-      if (hasPe(n, i)) ok(`${lbl(i)} ka tokë (PE).`);
+      if (hasPe(n, i)) ok(`${lbl(i)} ka tokë (PE).`);  // lamps are metal Class I luminaires, sockets have earth contacts
       else err(`${lbl(i)} nuk ka tokë (PE). Nëse prishet izolimi, trupi metalik merr 230 V.`);
     }
   });

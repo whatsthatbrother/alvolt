@@ -39,7 +39,7 @@ function progressHtml() {
     <div class="bar"><i style="width:${(a / 9) * 100}%"></i></div>
     <div class="prow"><span>Simulatori</span><b>★ ${st} / 15</b></div>
     <div class="bar"><i style="width:${(st / 15) * 100}%"></i></div>
-    <p class="keys"><kbd>F1</kbd> ndihmë <kbd>Ctrl</kbd>+<kbd>F</kbd> kërko</p>`;
+    <p class="keys"><kbd>F1</kbd> ndihmë <kbd>Ctrl</kbd>+<kbd>K</kbd> ose <kbd>/</kbd> kërko</p>`;
 }
 
 function route() {
@@ -74,7 +74,8 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'F1') {
     e.preventDefault();
     go('#/ndihma');
-  } else if ((e.ctrlKey || e.metaKey) && (e.key === 'f' || e.key === 'F')) {
+  } else if (((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]'))) {
+    // Ctrl+K or "/" opens the catalog search; Ctrl+F stays the browser's own find
     e.preventDefault();
     catalog.focusSearchNext();
     go('#/katalogu');

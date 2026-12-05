@@ -42,6 +42,7 @@
 .demo figcaption { padding: 14px 20px 18px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); min-height: 76px; }
 .dlab { font-size: 14px; fill: var(--muted); font-weight: 600; }
 .dlab.b { fill: var(--ink); font-weight: 800; }
+.dlab.lev { fill: #fff; font-weight: 800; font-size: 14px; }
 .c-l { fill: var(--wire-l); font-weight: 800; }
 .c-n { fill: var(--wire-n); font-weight: 800; }
 .c-pe { fill: var(--pe-g); font-weight: 800; }

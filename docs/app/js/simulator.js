@@ -62,6 +62,7 @@ function mission(view, i) {
   const m = MISSIONS[i];
   const ed = (editors[i] = editors[i] || freshEditor(i));
   const kinds = [...new Set(m.comps.map((c) => c.kind))];
+  const hasLamp = m.comps.some((c) => c.kind === 'Lamp');
   view.innerHTML = `
     <div class="edbar">
       <a class="crumb" href="#/simulatori">${icon('back')}Misionet</a>
@@ -71,47 +72,48 @@ function mission(view, i) {
     <div class="editor">
       <div class="room" id="room">
         <div class="roomtop" id="roomtop"></div>
+        <div class="toolbar" role="toolbar" aria-label="Veglat e instalimit">
+          <div class="wirepick" id="wirepick" role="group" aria-label="Përçuesi">
+            <button data-c="L" class="wl" title="Faza, kafe">L <small>faza</small></button>
+            <button data-c="N" class="wn" title="Neutrali, blu">N <small>neutrali</small></button>
+            <button data-c="PE" class="wpe" title="Toka, verdhë-jeshile">PE <small>toka</small></button>
+          </div>
+          <div class="tools">
+            <button class="btn" data-t="del">${icon('scissors')}Fshi</button>
+            <button class="btn" data-t="undo">${icon('undo')}Zhbëj</button>
+            <button class="btn ghost" data-t="reset">${icon('reset')}Rifillo</button>
+          </div>
+          <div class="acts">
+            <button class="btn power" id="power"></button>
+            <button class="btn primary" id="check">${icon('check')}Kontrollo</button>
+          </div>
+        </div>
         <div class="roomscroll"><svg id="svg" viewBox="0 0 ${W} ${H}" role="application" aria-label="Dhoma e instalimit"></svg></div>
-        <div class="devstrip" id="devstrip" hidden></div>
-        <div class="roomtoast" id="roomtoast" hidden></div>
+        <div class="roomfoot" id="roomfoot" role="status" aria-live="polite"></div>
       </div>
-      <aside class="edpanel"><div class="ep-a">
+      <aside class="edpanel">
+        <div id="report"></div>
         <h1 class="mtitle">${esc(m.title)}</h1>
         <p class="muted">${esc(m.brief)}</p>
         <ol class="msteps">${m.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
         <p class="note info">${icon('info')}<span>${esc(m.tip)}</span></p>
+        ${hasLamp ? `<details class="classnote"><summary>Pse ndriçuesi ka tokë (PE), kur llamba LED nuk ka?</summary>
+          <p>Llamba LED E27 vetë është e Klasës II: plastikë dhe izolim i dyfishtë, pa kontakt toke. Por ajo vendoset në një <b>ndriçues</b>. Në këtë dhomë ndriçuesi është metalik, pra i <b>Klasës I</b>: trupi i tij lidhet me PE, që nëse prishet izolimi, rryma të ikë nëpër tokë dhe siguresa ose FID-i të hidhet. Ndriçuesit e Klasës II (shenja ▣, dy katrorë njëri brenda tjetrit) nuk kanë terminal PE; atje përçuesi PE izolohet dhe lihet në kutinë e ndriçuesit.</p></details>` : ''}
         <h3>Pajisjet në këtë mision</h3>
         <div class="chips small">${kinds.map((k) => `<a class="chip" href="#/katalogu/${KIND[k].catalog}"><img src="../assets/katalog/${KIND[k].catalog}.jpg" alt="" loading="lazy">${esc(KIND[k].name)}</a>`).join('')}</div>
-        </div><div class="ep-b">
-        <h3>Përçuesi</h3>
-        <div class="wirepick" id="wirepick">
-          <button data-c="L" class="wl">L <small>faza, kafe</small></button>
-          <button data-c="N" class="wn">N <small>neutrali, blu</small></button>
-          <button data-c="PE" class="wpe">PE <small>toka, verdhë-jeshile</small></button>
-        </div>
-        <div class="tools">
-          <button class="btn" data-t="del">${icon('scissors')}Fshi përçues</button>
-          <button class="btn" data-t="undo">${icon('undo')}Zhbëj</button>
-          <button class="btn ghost" data-t="reset">${icon('reset')}Rifillo</button>
-        </div>
-        <h3>Rryma</h3>
-        <button class="btn power" id="power"></button>
-        <button class="btn primary wide" id="check">${icon('check')}Kontrollo instalimin</button>
-        <div id="report"></div>
-      </div></aside>
+      </aside>
     </div>`;
 
   const svg = view.querySelector('#svg');
-  const strip = view.querySelector('#devstrip');
-  const roomToast = view.querySelector('#roomtoast');
+  const foot = view.querySelector('#roomfoot');
+  let toastMsg = null;
   let hoverTerm = null, hoverWire = null, hoverComp = null, pointer = null, toastT = 0, touchMode = false;
 
   const say = (msg, kind) => {
-    roomToast.hidden = false;
-    roomToast.className = `roomtoast ${kind}`;
-    roomToast.textContent = msg;
+    toastMsg = { msg, kind };
     clearTimeout(toastT);
-    toastT = setTimeout(() => (roomToast.hidden = true), 4000);
+    toastT = setTimeout(() => { toastMsg = null; draw(); }, 5000);
+    draw();
   };
   const edit = () => { ed.undo.push(ed.wires.map((w) => ({ a: { ...w.a }, b: { ...w.b }, color: w.color }))); ed.report = null; };
   const powerCheck = () => {
@@ -184,8 +186,9 @@ function mission(view, i) {
       const bw = w2 * 0.32, bh = h2 * 0.62, bx = cx - bw / 2, by = cy + 2 - bh / 2;
       s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#fff" stroke="#9aa2a7"/>`;
       const lh = bh * 0.36, ly = cy + 2 + (ed.power ? -bh * 0.16 : bh * 0.16) - lh / 2;
-      s += `<rect x="${cx - bw * 0.25}" y="${ly}" width="${bw * 0.5}" height="${lh}" rx="3" fill="${ed.power ? '#1e8a4c' : ed.tripped ? '#cf3b2c' : '#3a3f44'}"/>`;
-      s += `<text x="${cx}" y="${by + bh + 13}" class="t-s" text-anchor="middle">${ed.power ? 'lart' : ed.tripped ? 'u hodh' : 'poshtë'}</text>`;
+      s += `<rect x="${cx - bw * 0.25}" y="${ly}" width="${bw * 0.5}" height="${lh}" rx="3" fill="${ed.power ? '#cf3b2c' : '#1e8a4c'}"/>`;
+      s += `<text x="${cx}" y="${ly + lh / 2 + 4}" class="t-lev" text-anchor="middle">${ed.power ? 'I' : '0'}</text>`;
+      s += `<text x="${cx}" y="${by + bh + 13}" class="t-s" text-anchor="middle">${ed.power ? 'lart (I)' : ed.tripped ? 'u hodh (0)' : 'poshtë (0)'}</text>`;
       s += `<text x="${x + 8}" y="${y + 17}" class="t-s">230 V</text><text x="${x + w2 - 8}" y="${y + 17}" class="t-s b" text-anchor="end">${m.breaker}</text>`;
     } else if (c.kind === 'JBox') {
       s += `<rect x="${x}" y="${y}" width="${w2}" height="${h2}" rx="10" fill="#dfe2e0" stroke="#8d969b" stroke-width="1.5"/>`;
@@ -200,7 +203,9 @@ function mission(view, i) {
     } else if (c.kind === 'Lamp') {
       const rad = h2 * 0.38;
       if (lit) s += `<circle cx="${cx}" cy="${cy}" r="${rad + 46}" fill="url(#lampglow)"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${rad + 6}" fill="#b9c1c6" stroke="#6f787e" stroke-width="1.5"/>`;
       s += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${lit ? '#ffe08a' : '#d9dcda'}" stroke="#2b3644" stroke-width="2"/>`;
+      s += `<g transform="translate(${x + w2 - 4} ${y + 4})" stroke="#1e8a4c" stroke-width="1.8" stroke-linecap="round"><path d="M0 0v6M-6 6h12M-4 9h8M-2 12h4"/></g>`;
       const d = rad * 0.6;
       s += `<path d="M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx + d} ${cy - d}L${cx - d} ${cy + d}" stroke="#2b3644" stroke-width="2"/>`;
     } else if (c.kind === 'Socket') {
@@ -265,14 +270,20 @@ function mission(view, i) {
     const hint = ed.tool === 'del' ? 'Mjeti: FSHI – kliko mbi një përçues për ta hequr'
       : ed.pending ? 'Tani kliko terminalin e dytë (Esc ose klik i djathtë = anulo)'
       : `Mjeti: përçues ${COLOR_NAME[ed.color]} – kliko një terminal për të filluar`;
-    view.querySelector('#roomtop').innerHTML = `<span>${esc(hint)}</span><b class="${powered ? 'live' : ''}">${powered ? '● Nën tension' : '○ Pa tension'}</b><small class="mobhint">Rrëshqite dhomën anash për ta parë të gjithë. Udhëzimet janë poshtë butonave.</small>`;
+    view.querySelector('#roomtop').innerHTML = `<span>${esc(hint)}</span><b class="${powered ? 'live' : ''}">${powered ? '● Nën tension' : '○ Pa tension'}</b><small class="mobhint">Rrëshqite dhomën anash për ta parë të gjithë. Udhëzimet janë poshtë dhomës.</small>`;
     view.querySelector('#svg').classList.toggle('deltool', ed.tool === 'del');
 
-    if (hoverComp !== null) {
+    if (toastMsg) {
+      foot.className = `roomfoot msg ${toastMsg.kind}`;
+      foot.innerHTML = `${icon(toastMsg.kind === 'ok' ? 'check' : toastMsg.kind === 'info' ? 'info' : 'warn')}<span>${esc(toastMsg.msg)}</span>`;
+    } else if (hoverComp !== null) {
       const k = ed.comps[hoverComp].kind;
-      strip.hidden = false;
-      strip.innerHTML = `<span>${esc(KIND[k].name)}</span><a class="chip" href="#/katalogu/${KIND[k].catalog}">Shiko në Katalog</a><kbd>F1</kbd>`;
-    } else strip.hidden = true;
+      foot.className = 'roomfoot dev';
+      foot.innerHTML = `<span>${esc(KIND[k].name)}</span><a class="chip" href="#/katalogu/${KIND[k].catalog}">Shiko në Katalog</a><kbd>F1</kbd>`;
+    } else {
+      foot.className = 'roomfoot';
+      foot.innerHTML = `<span>${touchMode ? 'Prek një pajisje për ta parë në Katalog.' : 'Kalo me miun mbi një pajisje dhe shtyp F1 për ta parë në Katalog.'}</span>`;
+    }
 
     view.querySelectorAll('#wirepick button').forEach((b) => b.classList.toggle('on', ed.tool === 'wire' && ed.color === b.dataset.c));
     view.querySelector('[data-t="del"]').classList.toggle('on', ed.tool === 'del');
@@ -335,7 +346,10 @@ function mission(view, i) {
         const t = hoverTerm, a = ed.pending;
         if (!a) ed.pending = t;
         else if (a.c === t.c && a.t === t.t) ed.pending = null;
-        else if (a.c === t.c) ed.pending = t;
+        else if (a.c === t.c) {
+          ed.pending = t;
+          say(`Dy terminale të së njëjtës pajisje nuk lidhen me njëri-tjetrin. Tani fillon nga terminali ${KIND[ed.comps[t.c].kind].terms[t.t]} – kliko terminalin në pajisjen tjetër.`, 'info');
+        }
         else {
           const dup = ed.wires.some((w) => (same(w.a, a) && same(w.b, t)) || (same(w.a, t) && same(w.b, a)));
           if (!dup) { edit(); ed.wires.push({ a, b: t, color: ed.color }); }
@@ -348,7 +362,7 @@ function mission(view, i) {
     draw();
   });
 
-  view.querySelector('.edpanel').addEventListener('click', (e) => {
+  view.querySelector('.toolbar').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.c) { ed.color = b.dataset.c; ed.tool = 'wire'; }

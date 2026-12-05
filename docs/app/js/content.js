@@ -82,7 +82,7 @@ export const PHASES = [
     "opts": [
      "72 A",
      "2 A",
-     "0.5 A",
+     "0,5 A",
      "18 A"
     ],
     "correct": 1,
@@ -151,8 +151,8 @@ export const PHASES = [
    },
    {
     "title": "Truku i shpejtë në kokë",
-    "text": "Çdo 1000 W në 230 V janë rreth 4.3 A. Një prizë me siguresë 16 A mban rreth 3600 W gjithsej. Pra kazani i ujit 2000 W + hekuri 2200 W në të njëjtin qark janë tepër.",
-    "key": "1000 W ~ 4.3 A. Priza 16 A ~ 3600 W."
+    "text": "Çdo 1000 W në 230 V janë rreth 4,3 A. Një prizë me siguresë 16 A mban rreth 3600 W gjithsej. Pra kazani i ujit 2000 W + hekuri 2200 W në të njëjtin qark janë tepër.",
+    "key": "1000 W ~ 4,3 A. Priza 16 A ~ 3600 W."
    },
    {
     "title": "Fatura paguhet në kWh",
@@ -200,7 +200,7 @@ export const PHASES = [
      "2 kWh",
      "4 kWh",
      "1000 kWh",
-     "0.5 kWh"
+     "0,5 kWh"
     ],
     "correct": 1,
     "why": "2 kW × 2 orë = 4 kWh."
@@ -220,12 +220,12 @@ export const PHASES = [
     "q": "1000 W në 230 V janë afërsisht:",
     "opts": [
      "1 A",
-     "4.3 A",
+     "4,3 A",
      "10 A",
      "43 A"
     ],
     "correct": 1,
-    "why": "1000 / 230 = 4.3 A."
+    "why": "1000 / 230 = 4,3 A."
    },
    {
     "q": "Llamba LED 10 W e ndezur 100 orë harxhon:",
@@ -233,10 +233,10 @@ export const PHASES = [
      "1 kWh",
      "10 kWh",
      "100 kWh",
-     "0.1 kWh"
+     "0,1 kWh"
     ],
     "correct": 0,
-    "why": "0.01 kW × 100 orë = 1 kWh."
+    "why": "0,01 kW × 100 orë = 1 kWh."
    },
    {
     "q": "Kazani 2000 W + hekuri 2200 W në një prizë 16 A:",
@@ -247,7 +247,7 @@ export const PHASES = [
      "Priza fiket vetëm natën"
     ],
     "correct": 1,
-    "why": "4200 W / 230 = 18.3 A, mbi 16 A."
+    "why": "4200 W / 230 = 18,3 A, mbi 16 A."
    }
   ],
   "intro": {
@@ -395,7 +395,7 @@ export const PHASES = [
    "before": "Fazat 1 dhe 2.",
    "why": "Kjo është baza e sigurisë: duhet ta dish cili përçues është i rrezikshëm dhe si e mbron toka njeriun kur prishet një pajisje.",
    "devices": [
-    "nym3x15",
+    "nym3x25",
     "schuko",
     "flushbox"
    ],
@@ -746,7 +746,7 @@ export const PHASES = [
      "Fikje automatike"
     ],
     "correct": 1,
-    "why": "Ka dy butona për dy grupe dritash, p.sh. llusteri me dy grupe."
+    "why": "Ka dy butona për dy grupe dritash, p.sh. ndriçuesi (abazhuri) me dy grupe llambash."
    },
    {
     "q": "Te kontakti i përbashkët i çelësit të parë alternativ lidhet:",
@@ -800,7 +800,7 @@ export const PHASES = [
  },
  {
   "title": "Kabllot dhe siguresat",
-  "sub": "Pse 1.5 mm² me B10 dhe 2.5 mm² me B16",
+  "sub": "Pse 1,5 mm² me B10 dhe 2,5 mm² me B16",
   "simHint": "Zgjidh fuqinë e pajisjeve, kabllon dhe siguresën. Shiko kur kombinimi është i sigurt dhe kur kablloja rrezikon të marrë zjarr.",
   "cards": [
    {
@@ -815,12 +815,12 @@ export const PHASES = [
    },
    {
     "title": "Çiftet që duhet t'i mbash mend",
-    "text": "Ndriçimi: kabllo 1.5 mm² me siguresë B10. Prizat dhe bojleri: 2.5 mm² me B16. Furrë njëfazore: 6 mm² me B32. Shkronja B është kurba, numri është amperët.",
-    "key": "1.5 → B10, 2.5 → B16, 6 → B32."
+    "text": "Ndriçimi: kabllo 1,5 mm² me siguresë B10. Prizat dhe bojleri: 2,5 mm² me B16. Furrë njëfazore: 6 mm² me B32. Shkronja B është kurba, numri është amperët.",
+    "key": "1,5 → B10, 2,5 → B16, 6 → B32."
    },
    {
     "title": "Gabimi që djeg shtëpi",
-    "text": "Siguresa B16 hidhet shpesh dhe dikush e ndërron me B25. Tani kablloja 2.5 mm² mund të mbingarkohet pa u hedhur siguresa. Ajo nxehet brenda murit. Zgjidhja e duhur: ndaje ngarkesën në më shumë qarqe ose vendos kabllo më të trashë.",
+    "text": "Siguresa B16 hidhet shpesh dhe dikush e ndërron me B25. Tani kablloja 2,5 mm² mund të mbingarkohet pa u hedhur siguresa. Ajo nxehet brenda murit. Zgjidhja e duhur: ndaje ngarkesën në më shumë qarqe ose vendos kabllo më të trashë.",
     "key": "Kurrë siguresë më e madhe se kablloja."
    },
    {
@@ -844,24 +844,24 @@ export const PHASES = [
    {
     "q": "Për ndriçim përdoret zakonisht:",
     "opts": [
-     "1.5 mm² me B10",
-     "0.5 mm² me B16",
+     "1,5 mm² me B10",
+     "0,5 mm² me B16",
      "10 mm² me B10",
-     "2.5 mm² me B32"
+     "2,5 mm² me B32"
     ],
     "correct": 0,
-    "why": "Ndriçimi: 1.5 mm² me B10."
+    "why": "Ndriçimi: 1,5 mm² me B10."
    },
    {
     "q": "Për priza përdoret zakonisht:",
     "opts": [
-     "1.5 mm² me B25",
-     "2.5 mm² me B16",
+     "1,5 mm² me B25",
+     "2,5 mm² me B16",
      "1 mm² me B16",
      "6 mm² me B6"
     ],
     "correct": 1,
-    "why": "Prizat: 2.5 mm² me B16."
+    "why": "Prizat: 2,5 mm² me B16."
    },
    {
     "q": "Siguresa B16 hidhet shpesh. Zgjidhja e duhur:",
@@ -950,7 +950,7 @@ export const PHASES = [
    },
    {
     "title": "FID-i (RCD) krahason dy rryma",
-    "text": "Sa rrymë shkon nëpër fazë, aq duhet të kthehet nëpër neutral. Nëse mungojnë më shumë se 30 mA, ato po ikin diku tjetër, ndoshta nëpër një njeri. FID-i e ndërpret rrymën brenda rreth 30 milisekondave.",
+    "text": "Sa rrymë shkon nëpër fazë, aq duhet të kthehet nëpër neutral. Nëse mungojnë më shumë se 30 mA, ato po ikin diku tjetër, ndoshta nëpër një njeri. FID-i hidhet kur kjo diferencë arrin 30 mA (IΔn). Koha e hedhjes është tjetër gjë: sipas IEC 61008-1 duhet të jetë ≤ 300 ms kur diferenca është 30 mA dhe ≤ 40 ms kur është 150 mA (5 × IΔn). Në praktikë shumica hidhen brenda 20–40 ms.",
     "key": "FID-i mbron NJERIUN."
    },
    {
@@ -998,7 +998,7 @@ export const PHASES = [
      "Ta fikur dritën",
      "Ta testuar që FID-i punon",
      "Ta rritur fuqinë",
-     "Ta resetuar njehsorin"
+     "Ta rivendosur njehsorin"
     ],
     "correct": 1,
     "why": "Shtype çdo disa muaj; duhet të hidhet."
@@ -1784,7 +1784,7 @@ export const ITEMS = [
   "en": "LED lamp, E27 cap, A60 shape",
   "local": "sijalica",
   "short": "Llamba e zakonshme e shtëpisë, me filetim të madh E27.",
-  "what": "Llambë LED me formën klasike të dardhës (A60 = diametër 60 mm) dhe filetim E27. Brenda bishtit ka një drajver që e kthen 230 V AC në rrymën që u duhet LED-ve.",
+  "what": "Llambë LED me formën klasike të dardhës (A60 = diametër 60 mm) dhe filetim E27. Brenda bishtit ka një ushqyes elektronik (driver) që e kthen 230 V AC në rrymën që u duhet LED-ve.",
   "whereUsed": "Ndriçues tavani, llamba tavoline dhe aplikë. Për ndriçues të vegjël përdoret E14 (filetim 14 mm); për spote GU10.",
   "specs": [
    [

@@ -22,6 +22,9 @@ const GLOSSARY = [
   ['Rënia e tensionit', 'Voltage drop', 'Tensioni që humbet në kabllo të gjata'],
   ['Kapikore', 'Ferrule', 'Tub metalik për fundin e përçuesit me fije'],
   ['Tokëzimi', 'Earthing / Grounding', 'Lidhja me tokën'],
+  ['Klasa I', 'Class I', 'Pajisje me trup metalik që lidhet me PE'],
+  ['Klasa II', 'Class II (double insulated)', 'Izolim i dyfishtë, pa PE – shenja ▣'],
+  ['Sistemi TN-S', 'TN-S system', 'N dhe PE të ndara deri te pajisja'],
 ];
 
 const PATH = [
@@ -65,7 +68,7 @@ export function render(view) {
         <h2>Shkurtesat</h2>
         <dl class="keys2">
           <div><dt><kbd>F1</kbd></dt><dd>Në Simulator, mbi një pajisje: hap faqen e saj në Katalog. Gjetkë: hap Ndihmën.</dd></div>
-          <div><dt><kbd>Ctrl</kbd> + <kbd>F</kbd></dt><dd>Hap Katalogun dhe kërkimin.</dd></div>
+          <div><dt><kbd>Ctrl</kbd> + <kbd>K</kbd> ose <kbd>/</kbd></dt><dd>Hap Katalogun dhe kërkimin. (Ctrl + F mbetet kërkimi i shfletuesit.)</dd></div>
           <div><dt><kbd>Esc</kbd> / klik i djathtë</dt><dd>Anulon përçuesin që po tërheq.</dd></div>
           <div><dt>Klik mbi çelës</dt><dd>Ndez ose fik çelësin në dhomë.</dd></div>
           <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Mësimi i mëparshëm ose tjetri te "Mëso".</dd></div>
