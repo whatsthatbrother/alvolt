@@ -3,5 +3,8 @@
     <string name="app_name">AL Simulator</string>
     <string name="saved">Progresi u ruajt.</string>
     <string name="save_failed">Skedari nuk u ruajt.</string>
+    <string name="ok">OK</string>
+    <string name="yes">Po</string>
+    <string name="cancel">Anulo</string>
     <string name="no_browser">Nuk u gjet asnjë shfletues për këtë lidhje.</string>
 </resources>

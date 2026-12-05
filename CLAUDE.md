@@ -30,7 +30,10 @@ no manufacturer photos (catalog pictures are our own three.js renders).
 - The page uses `window.AndroidBridge` when present: `print(jobName)` (certificate; native calls
   `window.alsimAfterPrint()` when the print dialog closes) and `saveFile(name, text)` (progress export). No service
   worker inside the APK. Import uses `<input type=file>` (WebChromeClient.onShowFileChooser).
-- Signing: `android/keystore.properties` (not committed, see the .example). Keep the same key for every update.
+- Signing: `android/keystore.properties` (not committed, see the .example). Keep the same key for every update:
+  Android refuses an update signed with another key. Diar has the backup (`AL-Simulator-signing-key.zip`, key
+  + passwords); in the cloud workspace it was at `/home/claude/alvolt-keys/` and may be gone in a new session —
+  ask him to attach the zip instead of making a new key. Cert SHA-256: 9cd5a817…7af58.
 - Build: `cd android && ./gradlew assembleRelease` → `app/build/outputs/apk/release/AL-Simulator-Android-<version>.apk`.
   This cloud workspace cannot reach dl.google.com / Maven / services.gradle.org unless those domains are allowed.
 
@@ -41,7 +44,11 @@ no manufacturer photos (catalog pictures are our own three.js renders).
 3. Windows build: `cd desktop && RUSTC_BOOTSTRAP=1 cargo build --release --target x86_64-pc-windows-gnu`,
    check DLLs with `x86_64-w64-mingw32-objdump -p … | grep "DLL Name"` (system DLLs only), zip the exe with
    `LEXOMË.txt` into `docs/download/AL-Simulator-Windows.zip`, update `size_mb` in version.json.
-4. Test the site and app headless (desktop 1440×900 and phone 390×844): no console errors, wire a mission,
+4. Android: `cd android && ./gradlew assembleRelease lintRelease` (SDK in /opt/android-sdk; needs dl.google.com,
+   Maven and services.gradle.org allowed), copy the APK to `docs/download/AL-Simulator-Android.apk`, update
+   `android` in version.json (version, size_mb, sha256). The emulator here has no KVM: it boots only with
+   `ANDROID_I_WANT_MY_TCG=yes … -accel off`, takes ~7 min and is unstable; use it for a smoke test.
+5. Test the site and app headless (desktop 1440×900 and phone 390×844): no console errors, wire a mission,
    F1 → catalog, quiz to the result screen.
 
 ## Testing locally

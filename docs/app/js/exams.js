@@ -59,7 +59,9 @@ function overview(view) {
     </section>
     <section class="block">
       <h2>Ruaje progresin</h2>
-      <p class="muted">Progresi ruhet vetëm në këtë shfletues. Eksportoje në një skedar .json dhe importoje në një pajisje tjetër ose pasi të pastrosh shfletuesin.</p>
+      <p class="muted">${window.AndroidBridge
+        ? 'Progresi ruhet vetëm në këtë aplikacion. Eksportoje në një skedar .json dhe importoje në një pajisje tjetër ose pasi ta instalosh aplikacionin sërish.'
+        : 'Progresi ruhet vetëm në këtë shfletues. Eksportoje në një skedar .json dhe importoje në një pajisje tjetër ose pasi të pastrosh shfletuesin.'}</p>
       <div class="actions"><button class="btn" id="exp">${icon('download')}Eksporto progresin (.json)</button>
         <label class="btn" for="impfile">${icon('upload')}Importo progresin</label><input type="file" id="impfile" accept=".json,application/json" hidden></div>
       <div id="impmsg"></div>

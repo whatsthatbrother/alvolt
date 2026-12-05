@@ -104,7 +104,7 @@ export function render(view) {
       </section>
       <section class="panel wide quiet">
         <h2>Rreth programit</h2>
-        <p>AL Simulator <b id="appver">${esc(appVersion)}</b> në shfletues. Progresi ruhet vetëm në këtë pajisje. Programi për Windows dhe shënimet e versioneve janë te <a href="../">faqja kryesore</a>.</p>
+        <p>AL Simulator <b id="appver">${esc(appVersion)}</b> ${window.AndroidBridge ? 'për Android' : 'në shfletues'}. Progresi ruhet vetëm në këtë pajisje. ${window.AndroidBridge ? 'Versionet e reja dhe' : 'Programi për Windows dhe'} shënimet e versioneve janë te <a href="${window.AndroidBridge ? 'https://whatsthatbrother.github.io/alvolt/' : '../'}">faqja kryesore</a>.</p>
         <p class="note warn">${icon('warn')}<span>Ky program është për të mësuar si funksionon elektrika. Puna në instalimet 230/400 V kërkon kujdes, vegla të duhura dhe, sipas rregullave në Kosovë, elektricist të licencuar.</span></p>
       </section>
     </div>`;

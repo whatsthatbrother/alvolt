@@ -37,6 +37,8 @@ const EN = {
   'p5.link': 'Open the tools',
   'dl.title': 'Get AL Simulator',
   'dl.web': 'In the browser', 'dl.webt': 'Works on computers, tablets and phones. On a phone you can add it to the home screen and it opens like an app, even offline.',
+  'dl.and': 'For Android', 'dl.andt': 'The full app, working offline. Android 7.0 or newer. It asks for no permissions.', 'dl.andbtn': 'Download .apk',
+  'dl.andhow': 'On the phone, open the downloaded file and allow installing from this source when Android asks.',
   'dl.win': 'For Windows', 'dl.wint': 'A single program, no installation. Windows 10 and 11, 64-bit.', 'dl.winbtn': 'Download .zip',
   'dl.smart': 'If Windows says "Windows protected your PC", click "More info" and then "Run anyway". The program is not signed.',
   'dl.news': "What's new",
@@ -120,12 +122,20 @@ function news() {
   if (!release) return;
   box.innerHTML = release.releases.slice(0, 3).map((r) => `<h4>v${esc(r.version)}<span>${esc(r.date)}</span></h4><ul>${(r.notes[lang] || r.notes.sq).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`).join('');
   const w = release.windows;
-  document.getElementById('winmeta').textContent = `v${release.version} · ${w.size_mb.toString().replace('.', lang === 'sq' ? ',' : '.')} MB`;
+  const mb = (n) => n.toString().replace('.', lang === 'sq' ? ',' : '.');
+  document.getElementById('winmeta').textContent = `v${w.version || release.version} · ${mb(w.size_mb)} MB`;
+  const a = release.android;
+  if (a) document.getElementById('andmeta').textContent = `v${a.version} · ${mb(a.size_mb)} MB`;
   document.querySelectorAll('.ver').forEach((v) => (v.textContent = `v${release.version}`));
 }
 fetch('version.json', { cache: 'no-cache' })
   .then((r) => r.json())
-  .then((j) => { release = j; document.getElementById('winlink').href = j.windows.url; news(); })
+  .then((j) => {
+    release = j;
+    document.getElementById('winlink').href = j.windows.url;
+    if (j.android) document.getElementById('andlink').href = j.android.url;
+    news();
+  })
   .catch(() => {});
 
 lists();

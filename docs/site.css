@@ -110,7 +110,7 @@
 
 /* download */
 .dl { padding-top: 70px; padding-bottom: 90px; }
-.dlgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; align-items: start; }
+.dlgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; align-items: start; }
 .dlcard { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
 .dlcard h3 { font-size: 20px; }
 .dlcard p { margin: 10px 0 18px; color: var(--ink2); }

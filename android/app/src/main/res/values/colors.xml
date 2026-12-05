@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- page background of the web app (--plaster) and the icon's dark tile -->
+    <!-- page background of the web app (plaster) and the icon's dark tile -->
     <color name="page">#F4F6F5</color>
     <color name="icon_bg">#17202C</color>
 </resources>

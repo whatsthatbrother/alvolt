@@ -2,6 +2,13 @@
 
 ## 0.3.2 – 2026-12-05
 
+- Android app (`android/`, APK in `docs/download/AL-Simulator-Android.apk`, 2,4 MB, Android 7.0+, no permissions).
+  Bundled web app served by WebViewAssetLoader; `window.AndroidBridge` for printing the certificate and saving
+  the progress export; native Albanian alert/confirm dialogs; texts say "aplikacion" instead of "shfletues"
+  inside the app. Smoke-tested on an Android 11 emulator (WebView 83): start, navigation, back button, export
+  to Downloads, import through the file picker, update over an installed copy.
+- Website: Android download card; the Windows card shows the Windows version (0.1.0) instead of the web one.
+
 - Mission 8: an Ω reading of an insulation fault (8 kΩ) selects the faulty luminaire (`ed.sel`), found among the
   probed devices or along the measured nets, so the footer keeps its "Ndërro ndriçuesin" button.
 - Hover: a terminal counts as its device; a replaceable luminaire stays hovered over wires and empty floor, and
