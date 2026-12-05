@@ -1,0 +1,29 @@
+# AL Simulator — notes for Claude
+
+Diar's app for learning household electricity (part of his AL app family). Talk to Diar in **Albanian**;
+code, comments and commit messages in English. He wants things built slowly, without mistakes, and tested
+with screenshots before delivery. Every catalog spec must be checked against a standard or a datasheet;
+no manufacturer photos (catalog pictures are our own three.js renders).
+
+## Layout
+- `docs/` is GitHub Pages (main branch, `/docs`). No build step: plain HTML, CSS and ES modules.
+- `docs/app/js/content.js` holds lessons, quizzes and catalog data. It was generated from
+  `desktop/src/academy_content.rs` and `desktop/src/catalog_data.rs`; when content changes, change both
+  (or regenerate one from the other) so web and Windows stay the same.
+- `docs/app/js/model.js` is a 1:1 port of `desktop/src/sim_model.rs` + `sim_missions.rs` (circuit check,
+  missions, roadmap). Keep them in sync.
+- Design tokens in `docs/assets/base.css` (light mode; conductor colours brown/blue/green-yellow are the
+  brand band). Font: Archivo variable, self-hosted.
+
+## Every release
+1. Bump the version in `docs/version.json` (add a `releases` entry with `sq` and `en` notes, newest first)
+   and in `desktop/Cargo.toml`; add a CHANGELOG entry.
+2. Bump `VERSION` in `docs/app/sw.js` (otherwise installed phones keep the old cache).
+3. Windows build: `cd desktop && RUSTC_BOOTSTRAP=1 cargo build --release --target x86_64-pc-windows-gnu`,
+   check DLLs with `x86_64-w64-mingw32-objdump -p … | grep "DLL Name"` (system DLLs only), zip the exe with
+   `LEXOMË.txt` into `docs/download/AL-Simulator-Windows.zip`, update `size_mb` in version.json.
+4. Test the site and app headless (desktop 1440×900 and phone 390×844): no console errors, wire a mission,
+   F1 → catalog, quiz to the result screen.
+
+## Testing locally
+`cd docs && python3 -m http.server 8765`, then open http://localhost:8765/ and /app/.

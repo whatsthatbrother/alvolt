@@ -1,0 +1,91 @@
+// Ndihma: learning path, the parts of the app, shortcuts, safety rules and glossary.
+import { esc, icon } from './util.js';
+
+const GLOSSARY = [
+  ['Tensioni', 'Voltage', '"Shtypja" elektrike, në volt (V)'],
+  ['Rryma', 'Current', 'Sa elektrone kalojnë, në amper (A)'],
+  ['Rezistenca', 'Resistance', 'Pengimi i rrymës, në ohm (Ω)'],
+  ['Fuqia', 'Power', 'Puna në sekondë, në vat (W)'],
+  ['Energjia', 'Energy', 'Fuqia × koha, në kWh – këtë e paguan'],
+  ['Faza (L)', 'Phase / Live', 'Përçuesi me 230 V – i rrezikshëm'],
+  ['Neutrali (N)', 'Neutral', 'Rruga e kthimit të rrymës'],
+  ['Toka (PE)', 'Protective earth', 'Përçuesi verdhë-jeshil i sigurisë'],
+  ['Siguresë automatike', 'Circuit breaker (MCB)', 'Mbron kabllon'],
+  ['FID', 'RCD / RCCB', 'Mbron njerëzit, 30 mA'],
+  ['RCBO', 'RCBO', 'FID + siguresë në një pajisje'],
+  ['Mbrojtës i mbitensionit', 'Surge protector (SPD)', 'Mbron elektronikën nga rrufetë'],
+  ['Qark i shkurtër', 'Short circuit', 'Faza prek direkt neutralin ose tokën'],
+  ['Mbingarkesë', 'Overload', 'Më shumë rrymë se sa mban kablloja'],
+  ['Kutia shpërndarëse', 'Junction box', 'Ku bashkohen kabllot'],
+  ['Çelës alternativ', 'Two-way switch', 'Ndez dritën nga dy vende'],
+  ['Seksioni', 'Cross-section', 'Trashësia e bakrit në mm²'],
+  ['Rënia e tensionit', 'Voltage drop', 'Tensioni që humbet në kabllo të gjata'],
+  ['Kapikore', 'Ferrule', 'Tub metalik për fundin e përçuesit me fije'],
+  ['Tokëzimi', 'Earthing / Grounding', 'Lidhja me tokën'],
+];
+
+const PATH = [
+  ['Akademia, fazat 1–4: bazat, faza/neutrali/toka dhe qarku i llambës.', '#/akademia'],
+  ['Simulatori, misionet 1–3: lidh vetë llambën, çelësin dhe prizat.', '#/simulatori'],
+  ['Akademia, fazat 5–8: paraleli, çelësat alternativë, kabllot, siguresat dhe FID-i.', '#/akademia'],
+  ['Simulatori, misionet 4–5: dhoma e plotë dhe gjetja e gabimeve.', '#/simulatori'],
+  ['Provimi final. Kur të duhet ndonjë pajisje, hape në Katalog.', '#/provimet'],
+];
+
+const SAFETY = [
+  'Shkëpute rrymën: ule siguresën e qarkut ose çelësin kryesor.',
+  'Siguroje që të mos ndizet sërish: ngjit shënim mbi siguresë dhe njofto të tjerët.',
+  'Kontrollo që nuk ka tension: mat L–N, L–PE dhe N–PE me tester me dy pola.',
+  'Tokëzo dhe lidhe në të shkurtër (te instalimet e tensionit të lartë).',
+  'Mbuloji pjesët pranë që mbeten nën tension.',
+];
+
+export function render(view) {
+  view.innerHTML = `
+    <header class="head">
+      <h1>Ndihma</h1>
+      <p class="lead">Si përdoret AL Simulator, shkurtesat, rregullat e sigurisë dhe fjalori shqip–anglisht.</p>
+    </header>
+    <div class="helpgrid">
+      <section class="panel">
+        <h2>Rruga e rekomanduar</h2>
+        <ol class="path">${PATH.map(([t, h]) => `<li><span>${esc(t)}</span><a class="chip" href="${h}">Hape</a></li>`).join('')}</ol>
+      </section>
+      <section class="panel">
+        <h2>Pesë pjesët</h2>
+        <dl class="parts">
+          <div><dt>Akademia</dt><dd>Mësimet nga zero. Çdo fazë: Hyrja, Mëso, Provo, Testi.</dd></div>
+          <div><dt>Simulatori</dt><dd>Dhoma ku tërheq përçuesit L, N, PE, ngre siguresën dhe e kontrollon instalimin si elektricist.</dd></div>
+          <div><dt>Katalogu</dt><dd>Çdo pajisje (kabllo, siguresë, FID, prizë, WAGO…) me figurë, të dhëna teknike dhe gabimet e zakonshme.</dd></div>
+          <div><dt>Provimet</dt><dd>Rezultatet e testeve, yjet e misioneve dhe provimi final.</dd></div>
+          <div><dt>Ndihma</dt><dd>Kjo faqe.</dd></div>
+        </dl>
+      </section>
+      <section class="panel">
+        <h2>Shkurtesat</h2>
+        <dl class="keys2">
+          <div><dt><kbd>F1</kbd></dt><dd>Në Simulator, mbi një pajisje: hap faqen e saj në Katalog. Gjetkë: hap Ndihmën.</dd></div>
+          <div><dt><kbd>Ctrl</kbd> + <kbd>F</kbd></dt><dd>Hap Katalogun dhe kërkimin.</dd></div>
+          <div><dt><kbd>Esc</kbd> / klik i djathtë</dt><dd>Anulon përçuesin që po tërheq.</dd></div>
+          <div><dt>Klik mbi çelës</dt><dd>Ndez ose fik çelësin në dhomë.</dd></div>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Mësimi i mëparshëm ose tjetri te "Mëso".</dd></div>
+        </dl>
+        <p class="muted small">Në telefon: prek një terminal, pastaj terminalin tjetër. Prek një pajisje për ta hapur në Katalog.</p>
+      </section>
+      <section class="panel danger-panel">
+        <h2>${icon('warn')}Pesë rregullat e sigurisë</h2>
+        <p class="muted">Para çdo pune me rrymë, me këtë radhë:</p>
+        <ol class="rules">${SAFETY.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
+      </section>
+      <section class="panel wide">
+        <h2>Fjalori shqip – anglisht</h2>
+        <table class="gloss"><thead><tr><th>Shqip</th><th>Anglisht</th><th>Kuptimi</th></tr></thead>
+        <tbody>${GLOSSARY.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td lang="en">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>
+      </section>
+      <section class="panel wide quiet">
+        <h2>Rreth programit</h2>
+        <p>AL Simulator 0.1 në shfletues. Progresi ruhet vetëm në këtë pajisje. Programi për Windows dhe shënimet e versioneve janë te <a href="../">faqja kryesore</a>.</p>
+        <p class="note warn">${icon('warn')}<span>Ky program është për të mësuar si funksionon elektrika. Puna në instalimet 230/400 V kërkon kujdes, vegla të duhura dhe, sipas rregullave në Kosovë, elektricist të licencuar.</span></p>
+      </section>
+    </div>`;
+}

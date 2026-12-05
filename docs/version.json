@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "windows": {
+    "url": "download/AL-Simulator-Windows.zip",
+    "size_mb": 3.6
+  },
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-05",
+      "notes": {
+        "sq": [
+          "Akademia: 8 faza me hyrje, mësime, simulim dhe test, plus provimi final.",
+          "Simulatori, faza 1: 5 misione në dhomë, me kontroll të plotë të instalimit.",
+          "Katalogu: 15 pajisje me figurë 3D dhe të dhëna teknike.",
+          "Ndihma brenda programit: F1 mbi një pajisje e hap në katalog.",
+          "Web app në shfletues, edhe në telefon dhe pa internet."
+        ],
+        "en": [
+          "Academy: 8 phases with intro, lessons, simulation and test, plus the final exam.",
+          "Simulator, phase 1: 5 room missions with a full installation check.",
+          "Catalog: 15 devices with 3D pictures and technical data.",
+          "Built-in help: F1 over a device opens it in the catalog.",
+          "Web app in the browser, also on phones and offline."
+        ]
+      }
+    }
+  ]
+}

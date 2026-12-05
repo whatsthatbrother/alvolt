@@ -1,0 +1,16 @@
+{
+  "name": "AL Simulator – Elektrika e shtëpisë",
+  "short_name": "AL Simulator",
+  "description": "Mëso elektrikën e shtëpisë nga zero: mësime, simulime, dhomë instalimi dhe katalog pajisjesh.",
+  "lang": "sq",
+  "start_url": "./#/akademia",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#f4f6f5",
+  "icons": [
+    { "src": "../assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

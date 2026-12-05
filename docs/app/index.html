@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AL Simulator – Elektrika e shtëpisë</title>
+<meta name="description" content="Mëso elektrikën e shtëpisë nga zero: mësime, simulime, një dhomë ku i lidh vetë përçuesit dhe një katalog pajisjesh.">
+<meta name="theme-color" content="#f4f6f5">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Navigimi">
+    <div class="band"></div>
+    <a class="logo" href="#/akademia">
+      <img src="../assets/icon.svg" alt="" width="40" height="40">
+      <span><b>AL Simulator</b><small>Elektrika e shtëpisë</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="progress" id="progress"></div>
+    <a class="side-foot" href="../">Rreth programit dhe shkarkimi</a>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Navigimi"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">AL Simulator ka nevojë për JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

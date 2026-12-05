@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL Simulator – Mëso elektrikën e shtëpisë</title>
+<meta name="description" content="AL Simulator: mësime nga zero, simulime, një dhomë ku i lidh vetë përçuesit dhe një katalog pajisjesh. Falas, në shfletues dhe për Windows.">
+<meta name="theme-color" content="#f4f6f5">
+<meta property="og:title" content="AL Simulator – Mëso elektrikën e shtëpisë">
+<meta property="og:description" content="Mësime nga zero, simulime dhe një dhomë ku i lidh vetë përçuesit. Falas.">
+<meta property="og:image" content="assets/shots/simulatori.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="band"></div>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#"><img src="assets/icon.svg" alt="" width="36" height="36"><b>AL Simulator</b></a>
+    <nav class="links">
+      <a href="#si" data-i="nav.how">Si mësohet</a>
+      <a href="#katalogu" data-i="nav.catalog">Katalogu</a>
+      <a href="#shkarko" data-i="nav.download">Shkarko</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Gjuha / Language">
+      <button data-lang="sq" aria-pressed="true">SQ</button><button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn primary" href="app/" data-i="cta.open">Hape në shfletues</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hcopy">
+      <h1 data-i="hero.title">Mëso elektrikën e shtëpisë duke e lidhur vetë.</h1>
+      <p class="hlead" data-i="hero.lead">Nga volti i parë deri te FID-i: mësime të shkurtra, simulime, një dhomë ku tërheq vetë fazën, neutralin dhe tokën, dhe një katalog që të tregon çdo kabllo, siguresë dhe prizë.</p>
+      <div class="hbtns">
+        <a class="btn primary lg" href="app/" data-i="cta.start">Fillo falas në shfletues</a>
+        <a class="btn lg" href="#shkarko"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 19.5h14"/></svg><span data-i="cta.windows">Shkarko për Windows</span></a>
+      </div>
+      <p class="hmeta"><span data-i="hero.meta">Në shqip · pa llogari · progresi ruhet në pajisjen tënde</span> · <span class="ver">v0.1.0</span></p>
+    </div>
+
+    <figure class="demo" id="demo">
+      <div class="dtop"><span data-i="demo.title">Provo këtu: kliko çelësin</span><b id="dstate" data-i="demo.off">Drita: fikur</b></div>
+      <svg viewBox="0 50 560 260" role="img" aria-labelledby="demo-label">
+        <title id="demo-label">Qarku i një llambe me çelës</title>
+        <defs><radialGradient id="g"><stop offset="0" stop-color="#ffd36b" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd36b" stop-opacity=".3"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>
+        <!-- breaker -->
+        <rect x="30" y="90" width="92" height="150" rx="10" fill="#fff" stroke="#9aa2a7" stroke-width="1.5"/>
+        <rect x="58" y="118" width="36" height="66" rx="5" fill="#f4f6f5" stroke="#c6cdd1"/>
+        <rect x="64" y="124" width="24" height="26" rx="3" fill="#1e8a4c"/>
+        <text x="76" y="214" class="dlab b" text-anchor="middle">B10</text>
+        <text x="76" y="80" class="dlab" text-anchor="middle" data-i="demo.panel">Tabela</text>
+        <!-- conductors -->
+        <path id="wL1" d="M122 130 H250" class="w wl"/>
+        <path id="wL2" d="M310 130 H430 V178" class="w wl sw-out"/>
+        <path d="M122 170 H380 V250 H458 V222" class="w wn"/>
+        <path d="M122 210 H360 V280 H476 V214" class="w wpe"/>
+        <path d="M122 210 H360 V280 H476 V214" class="w wpey"/>
+        <path id="flow1" d="M122 130 H250" class="flow"/>
+        <path id="flow2" d="M310 130 H430 V178" class="flow"/>
+        <text x="132" y="122" class="dlab c-l">L</text><text x="132" y="162" class="dlab c-n">N</text><text x="132" y="202" class="dlab c-pe">PE</text>
+        <!-- switch -->
+        <g id="sw" class="swg" tabindex="0" role="button" aria-pressed="false" aria-label="Çelësi">
+          <rect x="232" y="70" width="96" height="84" rx="10" fill="transparent"/>
+          <circle cx="250" cy="130" r="6" fill="#17202c"/><circle cx="310" cy="130" r="6" fill="#17202c"/>
+          <line id="lever" x1="250" y1="130" x2="300" y2="100" stroke="#17202c" stroke-width="5" stroke-linecap="round"/>
+          <text x="280" y="88" class="dlab" text-anchor="middle" data-i="demo.switch">Çelësi</text>
+        </g>
+        <!-- lamp -->
+        <circle id="glow" cx="458" cy="190" r="95" fill="url(#g)" opacity="0"/>
+        <circle id="bulb" cx="458" cy="190" r="30" fill="#d9dcda" stroke="#2b3644" stroke-width="2.5"/>
+        <path d="M440 172 476 208M476 172 440 208" stroke="#2b3644" stroke-width="2.5"/>
+        <text x="500" y="195" class="dlab" data-i="demo.lamp">Llamba</text>
+      </svg>
+      <figcaption id="dnote" data-i="demo.note0">Çelësi ndërpret fazën (kafe). Neutrali (blu) dhe toka (verdhë-jeshile) shkojnë direkt te llamba.</figcaption>
+    </figure>
+  </section>
+
+  <section class="how wrap" id="si">
+    <h2 data-i="how.title">Çdo fazë ka katër hapa</h2>
+    <ol class="steps4">
+      <li><b data-i="how.s1">Hyrja</b><span data-i="how.s1t">Çfarë do të mësosh, sa zgjat dhe pse ka rëndësi.</span></li>
+      <li><b data-i="how.s2">Mëso</b><span data-i="how.s2t">Kartela të shkurtra, me shembuj nga shtëpia dhe një fjali për ta mbajtur mend.</span></li>
+      <li><b data-i="how.s3">Provo</b><span data-i="how.s3t">Një simulim: lëviz voltët, digj një llambë, prish izolimin dhe shiko çfarë bën FID-i.</span></li>
+      <li><b data-i="how.s4">Testi</b><span data-i="how.s4t">Tetë pyetje me shpjegim. Me 80% hapet faza tjetër.</span></li>
+    </ol>
+  </section>
+
+  <section class="parts wrap">
+    <article class="part">
+      <div class="ptext">
+        <h2 data-i="p1.title">Akademia: tetë faza nga zero</h2>
+        <p data-i="p1.text">Volt, amper dhe ohm me shembullin e ujit. Fuqia dhe fatura. Faza, neutrali dhe toka. Llamba dhe çelësi, seria dhe paraleli, çelësat alternativë, kabllot me siguresat dhe në fund FID-i. Në mbarim të pret provimi final me 16 pyetje.</p>
+        <a class="more" href="app/#/akademia" data-i="p1.link">Hape Akademinë</a>
+      </div>
+      <figure class="shot"><img src="assets/shots/akademia.jpg" alt="Faqja e Akademisë me tetë fazat" width="1400" height="875" loading="lazy"></figure>
+    </article>
+    <article class="part flip">
+      <div class="ptext">
+        <h2 data-i="p2.title">Simulatori: instalimi në një dhomë</h2>
+        <p data-i="p2.text">Zgjidh përçuesin kafe, blu ose verdhë-jeshil dhe lidh tabelën, kutinë WAGO, çelësin, llambat dhe prizat. Ngre siguresën dhe shiko rrymën të rrjedhë. Kontrolli të tregon çdo gabim: çelës në neutral, prizë pa tokë, ngjyrë e gabuar, qark i shkurtër.</p>
+        <a class="more" href="app/#/simulatori" data-i="p2.link">Hape Simulatorin</a>
+      </div>
+      <figure class="shot"><img src="assets/shots/simulatori.jpg" alt="Dhoma e simulatorit me tabelën, kutinë, çelësin dhe llambën të lidhura" width="1400" height="978" loading="lazy"></figure>
+    </article>
+    <article class="part">
+      <div class="ptext">
+        <h2 data-i="p3.title">Simulime që i prek me dorë</h2>
+        <p data-i="p3.text">Çdo fazë ka simulimin e vet: matja me multimetër për të gjetur fazën, kablloja që nxehet kur siguresa është më e madhe se duhet, lavatriçja me defekt me dhe pa tokë e FID.</p>
+        <a class="more" href="app/#/akademia/1/provo" data-i="p3.link">Provo simulimin e parë</a>
+      </div>
+      <figure class="shot"><img src="assets/shots/provo.jpg" alt="Simulimi i FID-it me lavatriçen" width="1400" height="875" loading="lazy"></figure>
+    </article>
+  </section>
+
+  <section class="catalog" id="katalogu">
+    <div class="wrap">
+      <h2 data-i="cat.title">Katalogu: njihe pajisjen para se ta blesh</h2>
+      <p class="sublead" data-i="cat.lead">15 pajisje me figurë 3D, emrin në shitore dhe në anglisht, të dhënat teknike sipas standardeve EN, si ta njohësh dhe gabimet që bëhen më shpesh.</p>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="road wrap">
+    <h2 data-i="road.title">Plani i Simulatorit: 10 faza</h2>
+    <p class="sublead" data-i="road.lead">Faza 1 është gati. Çdo version i ri shton një fazë.</p>
+    <ol class="roadlist" id="road"></ol>
+  </section>
+
+  <section class="dl wrap" id="shkarko">
+    <h2 data-i="dl.title">Merre AL Simulator</h2>
+    <div class="dlgrid">
+      <div class="dlcard main">
+        <h3 data-i="dl.web">Në shfletues</h3>
+        <p data-i="dl.webt">Punon në kompjuter, tablet dhe telefon. Në telefon mund ta shtosh në ekranin kryesor dhe hapet si aplikacion, edhe pa internet.</p>
+        <a class="btn primary lg" href="app/" data-i="cta.open">Hape në shfletues</a>
+      </div>
+      <div class="dlcard">
+        <h3 data-i="dl.win">Për Windows</h3>
+        <p data-i="dl.wint">Program i vetëm, pa instalim. Windows 10 dhe 11, 64-bit.</p>
+        <a class="btn lg" id="winlink" href="download/AL-Simulator-Windows.zip" download><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 19.5h14"/></svg><span data-i="dl.winbtn">Shkarko .zip</span></a>
+        <p class="small muted" id="winmeta"></p>
+        <p class="small muted" data-i="dl.smart">Nëse Windows thotë "Windows protected your PC", kliko "More info" dhe pastaj "Run anyway". Programi nuk është i nënshkruar.</p>
+      </div>
+      <div class="dlcard news">
+        <h3 data-i="dl.news">Çfarë ka të re</h3>
+        <div id="news"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap footin">
+    <p class="warnline"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg><span data-i="foot.warn">AL Simulator është për të mësuar si funksionon elektrika. Puna në instalimet 230/400 V kërkon kujdes, vegla të duhura dhe, sipas rregullave në Kosovë, elektricist të licencuar.</span></p>
+    <p class="small muted"><span>AL Simulator</span> · <a href="https://github.com/whatsthatbrother/alvolt" data-i="foot.code">Kodi në GitHub</a> · <span data-i="foot.free">Falas</span></p>
+  </div>
+</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
