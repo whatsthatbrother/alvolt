@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2 – 2026-12-05
+
+- Mission 8: an Ω reading of an insulation fault (8 kΩ) selects the faulty luminaire (`ed.sel`), found among the
+  probed devices or along the measured nets, so the footer keeps its "Ndërro ndriçuesin" button.
+- Hover: a terminal counts as its device; a replaceable luminaire stays hovered over wires and empty floor, and
+  `pointerleave` of `#svg` keeps it when the pointer enters `#roomfoot` (cleared when the footer is left elsewhere,
+  when another device is hovered, or on a click on empty floor).
+
 ## 0.3.1 – 2026-12-05
 
 Stabilisation after the second audit (web only).

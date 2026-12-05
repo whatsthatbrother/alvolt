@@ -1,11 +1,25 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "date": "2026-12-05",
   "windows": {
     "url": "download/AL-Simulator-Windows.zip",
     "size_mb": 3.6
   },
   "releases": [
+    {
+      "version": "0.3.2",
+      "date": "2026-12-05",
+      "notes": {
+        "sq": [
+          "Misioni 8: kur multimetri gjen ndriçuesin me defekt (8,0 kΩ), ndriçuesi zgjidhet vetë dhe butoni „Ndërro ndriçuesin“ mbetet poshtë dhomës.",
+          "Butoni nuk zhduket më kur mausi zbret nga dhoma te shiriti i poshtëm."
+        ],
+        "en": [
+          "Mission 8: when the multimeter finds the faulty luminaire (8.0 kΩ) it is selected, and the „Replace luminaire“ button stays under the room.",
+          "The button no longer disappears when the pointer moves from the room down to the footer."
+        ]
+      }
+    },
     {
       "version": "0.3.1",
       "date": "2026-12-05",

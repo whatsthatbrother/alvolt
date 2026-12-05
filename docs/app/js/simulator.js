@@ -216,6 +216,7 @@ function mission(view, i) {
 
   const findHover = (p) => {
     const s = scale();
+    const prev = hoverComp;
     hoverTerm = null; hoverWire = null; hoverComp = null;
     if (!p) return;
     let best = (touchMode ? 26 : 15) / s;
@@ -234,8 +235,12 @@ function mission(view, i) {
         }
       });
     }
-    const ci = ed.comps.findIndex((c) => inRect(p, compRect(c, 4)));
-    hoverComp = ci >= 0 ? ci : null;
+    let ci = ed.comps.findIndex((c) => inRect(p, compRect(c, 4)));
+    if (ci < 0 && hoverTerm) ci = hoverTerm.c; // a terminal belongs to its device
+    // a replaceable luminaire stays "hovered" over wires and empty floor, so the pointer can travel down to
+    // its footer button; another device under the pointer takes its place
+    if (ci >= 0) hoverComp = ci;
+    else if (canReplace && prev !== null && ed.comps[prev].kind === 'Lamp') hoverComp = prev;
   };
 
   // ---------------------------------------------------- physical drawing
@@ -477,6 +482,15 @@ function mission(view, i) {
     }
     const r = measureResistance(ed.comps, ed.wires, a, b);
     ed.reading = { text: `${r.text}${r.beep ? '  ♪ bip' : ''}`, cls: r.beep ? 'beep' : '' };
+    // an insulation fault was found: select that luminaire, so "Ndërro ndriçuesin" stays in the footer
+    if (r.r >= 8000 && r.r < Infinity) {
+      const n = liveNets(ed.comps, ed.wires);
+      const na = n.term(a.c, a.t), nb = n.term(b.c, b.t);
+      const probed = [a.c, b.c].find((ci) => ed.comps[ci].fault);
+      const onPath = ed.comps.findIndex((c, ci) => c.fault && [n.term(ci, 0), n.term(ci, 2)].some((x) => x === na || x === nb));
+      const fault = probed !== undefined ? probed : onPath;
+      if (fault >= 0) ed.sel = fault;
+    }
     say(`${termName(a)} – ${termName(b)}: ${r.text}${r.beep ? ' (bip)' : ''}. ${r.note}`, r.r >= 8000 && r.r < Infinity ? 'bad' : 'info');
   };
 
@@ -513,9 +527,16 @@ function mission(view, i) {
     findHover(pointer);
     draw();
   });
-  svg.addEventListener('pointerleave', () => {
+  svg.addEventListener('pointerleave', (e) => {
     if (touchMode) return;
-    pointer = null; hoverTerm = null; hoverWire = null; hoverComp = null;
+    pointer = null; hoverTerm = null; hoverWire = null;
+    // moving down to the footer keeps the hovered device, so its buttons (e.g. "Ndërro ndriçuesin") stay there
+    if (!(e.relatedTarget && foot.contains(e.relatedTarget))) hoverComp = null;
+    draw();
+  });
+  foot.addEventListener('pointerleave', (e) => {
+    if (touchMode || hoverComp === null || (e.relatedTarget && svg.contains(e.relatedTarget))) return;
+    hoverComp = null;
     draw();
   });
   svg.addEventListener('contextmenu', (e) => {
@@ -554,11 +575,13 @@ function mission(view, i) {
           ed.pending = null;
         }
       }
-    } else if (hoverComp !== null) {
-      ed.sel = hoverComp;
+    } else if (ed.comps.some((c) => inRect(p, compRect(c, 4)))) {
+      ed.sel = ed.comps.findIndex((c) => inRect(p, compRect(c, 4)));
     } else {
+      // a click on empty floor clears the selection, also after a "sticky" luminaire hover
       ed.pending = null;
       ed.sel = null;
+      hoverComp = null;
     }
     draw();
   });

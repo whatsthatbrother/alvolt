@@ -45,7 +45,7 @@ const SAFETY = [
 ];
 
 // version shown in "Rreth programit": read from ../version.json, with the release number as fallback
-const FALLBACK_VERSION = '0.3.1';
+const FALLBACK_VERSION = '0.3.2';
 let appVersion = FALLBACK_VERSION;
 let versionAsked = null;
 function loadVersion() {
