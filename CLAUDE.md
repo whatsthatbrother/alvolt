@@ -23,6 +23,17 @@ no manufacturer photos (catalog pictures are our own three.js renders).
 - Design tokens in `docs/assets/base.css` (light mode; conductor colours brown/blue/green-yellow are the
   brand band). Font: Archivo variable, self-hosted.
 
+## Android (android/)
+- Java WebView app, no permissions. Gradle copies `docs/app`, `docs/assets` (without `shots/`) and `docs/version.json`
+  into the APK; WebViewAssetLoader serves them at `https://appassets.androidplatform.net/assets/app/index.html`,
+  so ES modules and localStorage work as on the web. versionName/versionCode come from `docs/version.json`.
+- The page uses `window.AndroidBridge` when present: `print(jobName)` (certificate; native calls
+  `window.alsimAfterPrint()` when the print dialog closes) and `saveFile(name, text)` (progress export). No service
+  worker inside the APK. Import uses `<input type=file>` (WebChromeClient.onShowFileChooser).
+- Signing: `android/keystore.properties` (not committed, see the .example). Keep the same key for every update.
+- Build: `cd android && ./gradlew assembleRelease` → `app/build/outputs/apk/release/AL-Simulator-Android-<version>.apk`.
+  This cloud workspace cannot reach dl.google.com / Maven / services.gradle.org unless those domains are allowed.
+
 ## Every release
 1. Bump the version in `docs/version.json` (add a `releases` entry with `sq` and `en` notes, newest first)
    and in `desktop/Cargo.toml`; add a CHANGELOG entry.

@@ -85,10 +85,13 @@ function overview(view) {
     }
   });
   view.querySelector('#exp').addEventListener('click', () => {
+    const name = `AL-Simulator-progresi-${today()}.json`;
+    // Android app: the phone's "save as" dialog (a WebView cannot download a blob link)
+    if (window.AndroidBridge) return window.AndroidBridge.saveFile(name, JSON.stringify(exportProgress(), null, 2));
     const blob = new Blob([JSON.stringify(exportProgress(), null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `AL-Simulator-progresi-${today()}.json`;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -204,6 +207,12 @@ function printCert() {
     window.removeEventListener('afterprint', done);
   };
   window.addEventListener('afterprint', done);
+  // Android app: printing goes through the phone's print service (also "Save as PDF")
+  if (window.AndroidBridge) {
+    window.alsimAfterPrint = done;
+    window.AndroidBridge.print('AL Simulator – Certifikata');
+    return;
+  }
   window.print();
   // where afterprint does not fire, clear the print view when the page gets focus again
   setTimeout(() => window.addEventListener('focus', done, { once: true }), 1000);

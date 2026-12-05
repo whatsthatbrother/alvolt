@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AL Simulator</string>
+    <string name="saved">Progresi u ruajt.</string>
+    <string name="save_failed">Skedari nuk u ruajt.</string>
+    <string name="no_browser">Nuk u gjet asnjë shfletues për këtë lidhje.</string>
+</resources>

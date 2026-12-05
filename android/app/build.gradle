@@ -1,0 +1,94 @@
+import groovy.json.JsonSlurper
+import javax.inject.Inject
+
+plugins {
+    id 'com.android.application'
+}
+
+// The app's version comes from the website's version.json, so web and APK always carry the same number.
+def webVersion = new JsonSlurper().parse(rootProject.file('../docs/version.json')).version as String
+def (vMajor, vMinor, vPatch) = webVersion.tokenize('.').collect { it as int }
+
+// Signing key stays outside git: keystore.properties next to this project (see keystore.properties.example).
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) keystorePropsFile.withInputStream { keystoreProps.load(it) }
+
+android {
+    namespace 'io.github.whatsthatbrother.alvolt'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.whatsthatbrother.alvolt'
+        minSdk 24
+        targetSdk 35
+        versionCode vMajor * 10000 + vMinor * 100 + vPatch
+        versionName webVersion
+    }
+
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePropsFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach {
+            outputFileName = "AL-Simulator-Android-${webVersion}${variant.buildType.name == 'release' ? '' : '-' + variant.buildType.name}.apk"
+        }
+    }
+}
+
+// Copies the web app (docs/app, docs/assets without the website screenshots, docs/version.json) into the APK.
+abstract class SyncWebAssets extends DefaultTask {
+    @InputDirectory
+    abstract DirectoryProperty getDocsDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFs()
+
+    @TaskAction
+    void run() {
+        fs.sync {
+            from(docsDir) {
+                include 'app/**', 'assets/**', 'version.json'
+                exclude 'assets/shots/**', 'app/sw.js'
+            }
+            into(outputDir)
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def sync = tasks.register("sync${variant.name.capitalize()}WebAssets", SyncWebAssets) {
+            docsDir.set(rootProject.layout.projectDirectory.dir('../docs'))
+        }
+        variant.sources.assets.addGeneratedSourceDirectory(sync, { it.outputDir })
+    }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

@@ -88,7 +88,12 @@ store.load();
 document.getElementById('progress').innerHTML = progressHtml();
 route();
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+// Inside the Android app (WebView with window.AndroidBridge) the files ship in the APK: no service worker,
+// and the link to the website opens in the phone's browser.
+if (window.AndroidBridge) {
+  const foot = document.querySelector('.side-foot');
+  if (foot) foot.href = 'https://whatsthatbrother.github.io/alvolt/';
+} else if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
