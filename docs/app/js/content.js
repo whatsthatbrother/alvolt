@@ -1,5 +1,6 @@
 // Generated from the AL Simulator desktop source (academy_content.rs, catalog_data.rs).
 // Edit the lessons here; keep it in sync with desktop/ if the desktop app changes.
+// Phases 9–13 (web 0.3) are web-only for now; port them to desktop/src/academy_content.rs.
 export const PHASES = [
  {
   "title": "Çfarë është rryma?",
@@ -1073,6 +1074,722 @@ export const PHASES = [
     "spd"
    ],
    "minutes": 20
+  }
+ },
+ {
+  "title": "Rryma alternative dhe 50 Hz",
+  "sub": "Vala sinusoidale, 230 V efektive dhe piku 325 V",
+  "simHint": "Kalo nga DC te AC, ndrysho tensionin dhe frekuencën. Lëviz miun ose gishtin mbi ekran për të lexuar tensionin në çdo çast.",
+  "cards": [
+   {
+    "title": "DC: rryma në një drejtim",
+    "text": "Bateria jep rrymë të vazhduar (DC). Plusi mbetet gjithmonë plus dhe tensioni është i njëjtë në çdo çast. Shembuj: bateria e veturës 12 V, paneli solar, dalja e karikuesit të telefonit 5 V.",
+    "key": "DC = një drejtim, tension i qëndrueshëm."
+   },
+   {
+    "title": "AC: rryma që ndërron drejtim",
+    "text": "Në prizë tensioni ndryshon vazhdimisht si valë (sinusoide): ngrihet deri në +325 V, bie në 0, zbret deri në −325 V dhe kthehet. Rryma ndërron drejtim 100 herë në sekondë.",
+    "key": "AC = valë që ndërron drejtim."
+   },
+   {
+    "title": "50 Hz: 50 valë në sekondë",
+    "text": "Frekuenca tregon sa valë të plota ka në një sekondë. Në Evropë, përfshirë Kosovën, rrjeti punon me 50 Hz: një valë zgjat 20 ms (1/50 s) dhe tensioni kalon nga zero 100 herë në sekondë. Në SHBA rrjeti është 60 Hz.",
+    "key": "50 Hz → një valë zgjat 20 ms."
+   },
+   {
+    "title": "230 V është vlera efektive (RMS)",
+    "text": "Pse themi 230 V kur piku është 325 V? Sepse tensioni është afër pikut vetëm për një çast. Vlera efektive (RMS) është ajo që jep të njëjtën nxehtësi si një tension DC: 230 V AC e nxeh kazanin njëlloj si 230 V DC. Për valë sinusoidale: piku = 230 × √2 ≈ 325 V, dhe nga piku pozitiv te negativi janë rreth 650 V. Multimetri në V~ tregon vlerën efektive.",
+    "key": "Ueff = 230 V, Upik = 230 × √2 ≈ 325 V."
+   },
+   {
+    "title": "Pse rrjeti përdor AC",
+    "text": "Me transformator, tensioni AC ngrihet dhe ulet lehtë. Për të njëjtën fuqi, tension më i lartë do të thotë rrymë më e vogël, dhe humbjet në tela (I² × R) bien shumë. Prandaj energjia bartet larg me qindra mijëra volt dhe afër shtëpisë transformatori e ul në 230/400 V. Transformatori nuk punon me DC.",
+    "key": "Transformatori punon vetëm me AC."
+   },
+   {
+    "title": "Sa lejohet të lëvizë tensioni",
+    "text": "Sipas IEC 60038, tensioni nominal i rrjetit është 230 V dhe në prizë lejohet të lëvizë ±10 %: nga 207 deri në 253 V. Izolimi i kabllove dhe i pajisjeve duhet të durojë pikun dhe mbitensionet e shkurtra, jo vetëm 230 V. Kabllot NYM janë për 300/500 V.",
+    "key": "Rrjeti: 230 V ±10 % (207–253 V)."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Sa është piku i tensionit në një prizë 230 V?",
+    "opts": [
+     "230 V",
+     "325 V",
+     "400 V",
+     "650 V"
+    ],
+    "correct": 1,
+    "why": "Për valë sinusoidale piku = 230 × √2 ≈ 325 V."
+   },
+   {
+    "q": "Cila është frekuenca e rrjetit elektrik në Kosovë?",
+    "opts": [
+     "50 Hz",
+     "60 Hz",
+     "100 Hz",
+     "230 Hz"
+    ],
+    "correct": 0,
+    "why": "Në Evropë, përfshirë Kosovën, rrjeti punon me 50 Hz."
+   },
+   {
+    "q": "Sa zgjat një valë e plotë kur frekuenca është 50 Hz?",
+    "opts": [
+     "2 ms",
+     "10 ms",
+     "20 ms",
+     "50 ms"
+    ],
+    "correct": 2,
+    "why": "Perioda T = 1 / f = 1 / 50 = 0,02 s = 20 ms."
+   },
+   {
+    "q": "Multimetri në V~ te priza tregon rreth 230 V. Çfarë vlere është kjo?",
+    "opts": [
+     "Piku",
+     "Vlera efektive (RMS)",
+     "Vlera nga piku në pik",
+     "Mesatarja e thjeshtë, që për sinusoide është zero"
+    ],
+    "correct": 1,
+    "why": "Multimetri tregon vlerën efektive, atë që jep të njëjtën nxehtësi si DC."
+   },
+   {
+    "q": "Bateria e veturës jep:",
+    "opts": [
+     "Rrymë alternative 50 Hz",
+     "Rrymë të vazhduar (DC)",
+     "Rrymë trefazore",
+     "Rrymë që ndërron drejtim 100 herë në sekondë"
+    ],
+    "correct": 1,
+    "why": "Bateria ka plus dhe minus të qëndrueshëm: DC."
+   },
+   {
+    "q": "Pse energjia bartet larg me tension shumë të lartë?",
+    "opts": [
+     "Sepse rryma bëhet më e madhe",
+     "Sepse për të njëjtën fuqi rryma bëhet më e vogël dhe humbjet në tela bien",
+     "Sepse telat bëhen më të ftohtë kur ka tension",
+     "Sepse tensioni i lartë është më i sigurt"
+    ],
+    "correct": 1,
+    "why": "P = U × I: me U të lartë, I bie, dhe humbjet I² × R zvogëlohen shumë."
+   },
+   {
+    "q": "Një kazan me rezistencë lidhet njëherë në 230 V AC dhe njëherë në 230 V DC. Si nxehet?",
+    "opts": [
+     "Më shumë me AC, sepse piku është 325 V",
+     "Njëlloj",
+     "Më shumë me DC",
+     "Me AC nuk nxehet"
+    ],
+    "correct": 1,
+    "why": "Kjo është vetë përkufizimi i vlerës efektive: 230 V AC efektive = e njëjta nxehtësi si 230 V DC."
+   },
+   {
+    "q": "Sipas IEC 60038, tensioni në prizë mund të lëvizë brenda:",
+    "opts": [
+     "200–260 V",
+     "207–253 V (230 V ±10 %)",
+     "Vetëm saktësisht 230 V",
+     "180–300 V"
+    ],
+    "correct": 1,
+    "why": "230 V ±10 % = 207–253 V."
+   }
+  ],
+  "intro": {
+   "goals": [
+    "Dallimi mes rrymës së vazhduar (DC) dhe alternative (AC)",
+    "Pse 230 V është vlera efektive dhe piku është 325 V",
+    "Çfarë do të thotë 50 Hz dhe pse rrjeti përdor AC"
+   ],
+   "before": "Faza 1: volti, amperi dhe ohmi.",
+   "why": "Çdo matje në prizë lidhet me këtë. 230 V është vlera efektive, por izolimi dhe pajisjet duhet të durojnë pikun 325 V.",
+   "devices": [
+    "nym3x25"
+   ],
+   "minutes": 20
+  }
+ },
+ {
+  "title": "Fuqia aktive, reaktive dhe cos φ",
+  "sub": "Trekëndëshi i fuqisë: W, var dhe VA",
+  "simHint": "Ndrysho fuqinë dhe cos φ. Shiko si rritet rryma kur cos φ bie, pastaj shto një kondensator për ta korrigjuar.",
+  "cards": [
+   {
+    "title": "Kur rryma vonohet pas tensionit",
+    "text": "Te kazani ose hekuri (rezistencë e pastër) rryma dhe tensioni arrijnë pikun në të njëjtin çast. Te motorët, kompresorët dhe transformatorët ka bobina, dhe rryma vonohet pas tensionit. Ky vonim matet me këndin φ (fi).",
+    "key": "Bobinat e vonojnë rrymën."
+   },
+   {
+    "title": "Tri fuqi",
+    "text": "Fuqia aktive P, në vat (W), bën punë të dobishme: nxehtësi, dritë, lëvizje. Fuqia reaktive Q, në var, shkon e vjen mes rrjetit dhe fushës magnetike të motorit; nuk bën punë, por ngarkon kabllot. Fuqia e dukshme S, në VA, është S = U × I: kjo është ajo që e ndien kablloja.",
+    "key": "P në W, Q në var, S në VA."
+   },
+   {
+    "title": "Trekëndëshi i fuqisë",
+    "text": "P dhe Q janë dy brinjët e trekëndëshit kënddrejtë, S është hipotenuza: S² = P² + Q². Faktori i fuqisë është cos φ = P / S. Shembull: P = 800 W dhe Q = 600 var japin S = 1000 VA dhe cos φ = 0,8.",
+    "key": "S² = P² + Q², cos φ = P / S."
+   },
+   {
+    "title": "Pse motori tërheq më shumë rrymë",
+    "text": "Rryma e vërtetë është I = P / (U × cos φ). Motor 1000 W me cos φ 0,8: 1000 / (230 × 0,8) ≈ 5,4 A. Kazan 1000 W: 1000 / 230 ≈ 4,3 A. Kablloja dhe siguresa duhet të mbajnë rrymën e vërtetë. Pajisjet elektronike kanë edhe shtrembërim të valës; aty flitet për faktor fuqie λ, por ideja është e njëjtë.",
+    "key": "cos φ më i vogël → më shumë amper për të njëjtat vat."
+   },
+   {
+    "title": "Korrigjimi i faktorit të fuqisë",
+    "text": "Kondensatori tërheq rrymë reaktive në drejtim të kundërt me bobinën. I lidhur paralel me motorin, ai e jep Q-në aty pranë, rryma nga rrjeti zvogëlohet dhe cos φ afrohet te 1. Në fabrika kjo bëhet me bateri kondensatorësh automatike. Njehsori shtëpiak mat kWh (energjinë aktive); shumë biznese paguajnë edhe energjinë reaktive (kvarh).",
+    "key": "Kondensatori e kompenson Q-në."
+   },
+   {
+    "title": "Pse gjeneratori shënohet në kVA",
+    "text": "Gjeneratori, UPS-i dhe transformatori kufizohen nga rryma që i nxeh, pavarësisht nga cos φ. Prandaj shënohen në kVA. Një gjenerator 5 kVA me ngarkesë me cos φ 0,8 jep vetëm 4 kW fuqi aktive.",
+    "key": "kVA × cos φ = kW."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Me çfarë njësie matet fuqia reaktive?",
+    "opts": [
+     "W",
+     "var",
+     "VA",
+     "kWh"
+    ],
+    "correct": 1,
+    "why": "Fuqia reaktive Q matet në var (volt-amper reaktiv)."
+   },
+   {
+    "q": "Faktori i fuqisë cos φ është:",
+    "opts": [
+     "Q / P",
+     "P / S",
+     "S / P",
+     "U / I"
+    ],
+    "correct": 1,
+    "why": "cos φ = fuqia aktive / fuqia e dukshme."
+   },
+   {
+    "q": "P = 800 W dhe Q = 600 var. Sa është S?",
+    "opts": [
+     "1400 VA",
+     "200 VA",
+     "1000 VA",
+     "480 VA"
+    ],
+    "correct": 2,
+    "why": "S = √(800² + 600²) = √1 000 000 = 1000 VA."
+   },
+   {
+    "q": "Pajisje 1150 W në 230 V me cos φ = 0,5 tërheq:",
+    "opts": [
+     "2,5 A",
+     "5 A",
+     "10 A",
+     "0,5 A"
+    ],
+    "correct": 2,
+    "why": "I = P / (U × cos φ) = 1150 / (230 × 0,5) = 10 A. Me cos φ = 1 do të ishte 5 A."
+   },
+   {
+    "q": "Me çfarë korrigjohet faktori i fuqisë te motorët?",
+    "opts": [
+     "Me rezistencë në seri",
+     "Me kondensatorë paralel",
+     "Me siguresë më të madhe",
+     "Me kabllo më të hollë"
+    ],
+    "correct": 1,
+    "why": "Kondensatori e jep fuqinë reaktive lokalisht, kështu rryma nga rrjeti bie."
+   },
+   {
+    "q": "Cila pajisje ka cos φ afër 1?",
+    "opts": [
+     "Motori i kompresorit",
+     "Ngrohësi me rezistencë",
+     "Transformatori pa ngarkesë",
+     "Ballasti magnetik i fluoreshentes"
+    ],
+    "correct": 1,
+    "why": "Rezistenca e pastër nuk e vonon rrymën: φ = 0, cos φ = 1."
+   },
+   {
+    "q": "Gjenerator 10 kVA, ngarkesa me cos φ 0,8. Sa kW jep më së shumti?",
+    "opts": [
+     "10 kW",
+     "12,5 kW",
+     "8 kW",
+     "6 kW"
+    ],
+    "correct": 2,
+    "why": "P = S × cos φ = 10 × 0,8 = 8 kW."
+   },
+   {
+    "q": "Pse fuqia reaktive është problem, edhe pse nuk bën punë?",
+    "opts": [
+     "Sepse rrit rrymën në kabllo dhe humbjet",
+     "Sepse e ul tensionin në zero",
+     "Sepse e fik FID-in",
+     "Nuk është problem fare"
+    ],
+    "correct": 0,
+    "why": "Rryma reaktive kalon nëpër kabllo dhe transformator, i nxeh dhe zë kapacitet pa bërë punë."
+   }
+  ],
+  "intro": {
+   "goals": [
+    "Tri fuqitë: aktive (W), reaktive (var) dhe e dukshme (VA)",
+    "Si ndikon cos φ te rryma e vërtetë",
+    "Si korrigjohet faktori i fuqisë dhe pse gjeneratorët shënohen në kVA"
+   ],
+   "before": "Faza 2 (fuqia) dhe faza 9 (AC).",
+   "why": "Kablloja, siguresa dhe gjeneratori zgjidhen sipas amperëve të vërtetë. Me cos φ të ulët, një motor mund ta mbingarkojë qarkun edhe pse vatët duken pak.",
+   "devices": [
+    "mcb"
+   ],
+   "minutes": 25
+  }
+ },
+ {
+  "title": "Sistemi trefazor 230/400 V",
+  "sub": "L1, L2, L3, neutrali dhe balancimi",
+  "simHint": "Ndrysho ngarkesat në L1, L2 dhe L3 dhe shiko rrymën në neutral. Pastaj kliko „Këput neutralin (N)“ dhe shiko tensionet në priza.",
+  "cards": [
+   {
+    "title": "Tri faza, 120° larg njëra-tjetrës",
+    "text": "Transformatori jep tri tensione AC: L1, L2 dhe L3. Secila ka 230 V ndaj neutralit, por e arrijnë pikun njëra pas tjetrës, me zhvendosje 120°, pra një të tretën e valës (rreth 6,7 ms në 50 Hz).",
+    "key": "L1, L2, L3: 120° larg njëra-tjetrës."
+   },
+   {
+    "title": "Pse 230 × √3 ≈ 400 V",
+    "text": "Mes dy fazave tensioni nuk është 230 + 230, sepse ato nuk e arrijnë pikun njëkohësisht. Diferenca e dy tensioneve me 120° mes tyre është √3 herë më e madhe: 230 × 1,732 ≈ 398 V, që shkruhet 400 V. Prandaj rrjeti quhet 230/400 V.",
+    "key": "Fazë–N = 230 V, fazë–fazë = 400 V."
+   },
+   {
+    "title": "Ngjyrat sipas HD 308 S2",
+    "text": "L1 kafe, L2 e zezë, L3 gri, N blu dhe PE verdhë-gjelbër. Në kabllon NYM-J 5G2,5 i gjen të pestë. Në instalimet e vjetra ngjyrat mund të jenë të tjera, prandaj mat gjithmonë para se të prekësh.",
+    "key": "Kafe, e zezë, gri = L1, L2, L3."
+   },
+   {
+    "title": "Balancimi dhe rryma në neutral",
+    "text": "Rrymat e tri fazave kthehen nëpër një neutral të përbashkët. Kur ngarkesat janë të barabarta, ato anulojnë njëra-tjetrën dhe në neutral nuk rrjedh rrymë: I_N = 0. Kur nuk janë, neutrali bart diferencën. Prandaj qarqet e shtëpisë ndahen sa më barabartë mes L1, L2 dhe L3. Kujdes: pajisjet elektronike krijojnë harmonikë të treta që mblidhen në neutral edhe kur fazat janë të balancuara.",
+    "key": "Ngarkesa të balancuara → I_N = 0."
+   },
+   {
+    "title": "Ylli dhe trekëndëshi",
+    "text": "Në yll (Y), çdo ngarkesë lidhet mes një faze dhe pikës së përbashkët, dhe merr 230 V. Në trekëndësh (Δ), çdo ngarkesë lidhet mes dy fazave, dhe merr 400 V. Motori me tabelë „230/400 V“ lidhet në yll në rrjetin 400 V; motori „400/690 V“ lidhet në trekëndësh. Fuqia trefazore: P = √3 × U × I × cos φ.",
+    "key": "Y = 230 V për bobinë, Δ = 400 V për bobinë."
+   },
+   {
+    "title": "Rreziku i neutralit të këputur",
+    "text": "Nëse neutrali i përbashkët këputet, ngarkesat e fazave të ndryshme mbeten në seri mes 400 V. Faza me pak ngarkesë merr shumë më tepër se 230 V, deri afër 400 V, dhe pajisjet digjen; faza me shumë ngarkesë merr pak tension. Prandaj neutrali nuk siguruhet dhe nuk ndërpritet kurrë vetëm, dhe vidat e tij shtrëngohen mirë.",
+    "key": "N i këputur = tensione të rrezikshme në priza."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Sa është tensioni mes L1 dhe L2 në rrjetin 230/400 V?",
+    "opts": [
+     "230 V",
+     "400 V",
+     "460 V",
+     "690 V"
+    ],
+    "correct": 1,
+    "why": "Fazë–fazë = 230 × √3 ≈ 400 V."
+   },
+   {
+    "q": "Cila është ngjyra e L2 sipas HD 308 S2?",
+    "opts": [
+     "Kafe",
+     "E zezë",
+     "Gri",
+     "Blu"
+    ],
+    "correct": 1,
+    "why": "L1 kafe, L2 e zezë, L3 gri."
+   },
+   {
+    "q": "Sa gradë janë larg njëra-tjetrës fazat?",
+    "opts": [
+     "90°",
+     "120°",
+     "180°",
+     "360°"
+    ],
+    "correct": 1,
+    "why": "Tri faza të ndara barabartë në një valë: 360° / 3 = 120°."
+   },
+   {
+    "q": "Tri ngarkesa të barabarta 2 kW në L1, L2 dhe L3. Sa rrymë rrjedh në neutral?",
+    "opts": [
+     "0 A",
+     "8,7 A",
+     "26 A",
+     "Sa një fazë"
+    ],
+    "correct": 0,
+    "why": "Kur ngarkesat janë të balancuara, rrymat anulojnë njëra-tjetrën dhe I_N = 0."
+   },
+   {
+    "q": "Çfarë ndodh kur këputet neutrali dhe ngarkesat janë të pabalancuara?",
+    "opts": [
+     "Të gjitha pajisjet fiken pa rrezik",
+     "Faza me ngarkesë të vogël merr tension shumë më të lartë se 230 V",
+     "Tensionet mbeten 230 V",
+     "Hidhet çdo herë siguresa e neutralit"
+    ],
+    "correct": 1,
+    "why": "Pika e përbashkët zhvendoset: aty ku ngarkesa është e vogël, tensioni ngrihet drejt 400 V."
+   },
+   {
+    "q": "Motor me tabelë 230/400 V në rrjetin 230/400 V lidhet në:",
+    "opts": [
+     "Yll (Y)",
+     "Trekëndësh (Δ)",
+     "Vetëm në një fazë",
+     "Seri me neutralin"
+    ],
+    "correct": 0,
+    "why": "Në yll, çdo bobinë merr 230 V, siç kërkon tabela e motorit."
+   },
+   {
+    "q": "Ngarkesë trefazore: U = 400 V, I = 10 A, cos φ = 1. Sa është fuqia?",
+    "opts": [
+     "4 kW",
+     "6,9 kW",
+     "12 kW",
+     "2,3 kW"
+    ],
+    "correct": 1,
+    "why": "P = √3 × 400 × 10 × 1 ≈ 6928 W ≈ 6,9 kW."
+   },
+   {
+    "q": "Pse nuk vendoset kurrë siguresë vetëm në neutral?",
+    "opts": [
+     "Sepse neutrali nuk ka rrymë",
+     "Sepse nëse ndërpritet, pajisjet mbeten nën fazë dhe tensionet çbalancohen",
+     "Sepse siguresat janë vetëm për 400 V",
+     "Sepse e shtrenjton tabelën"
+    ],
+    "correct": 1,
+    "why": "Neutrali i ndërprerë lë fazën në pajisje dhe në trefazor e zhvendos pikën e përbashkët."
+   }
+  ],
+  "intro": {
+   "goals": [
+    "Pse rrjeti është 230/400 V dhe nga vjen √3",
+    "Ngjyrat L1/L2/L3 dhe balancimi i ngarkesave",
+    "Ylli, trekëndëshi dhe rreziku i neutralit të këputur"
+   ],
+   "before": "Fazat 9 dhe 10.",
+   "why": "Shumë shtëpi të reja kanë furnizim trefazor. Një neutral i këputur mund të djegë në një çast frigoriferin, televizorin dhe kompjuterin.",
+   "devices": [
+    "nym5x25",
+    "mainswitch"
+   ],
+   "minutes": 30
+  }
+ },
+ {
+  "title": "Tokëzimi dhe banjoja",
+  "sub": "TT, TN-S, TN-C-S, barazimi i potencialeve, zonat dhe IP",
+  "simHint": "Zgjidh një pajisje, pastaj kliko në planimetri për ta vendosur. Shiko zonën, nëse lejohet dhe IP-në minimale. Kliko një pajisje të vendosur për ta hequr.",
+  "cards": [
+   {
+    "title": "Dy shkronjat e sistemit",
+    "text": "Shkronja e parë tregon si është tokëzuar burimi (transformatori): T = drejtpërdrejt në tokë. Shkronja e dytë tregon si tokëzohen trupat metalikë të pajisjeve në shtëpi: T = me elektrodën e vet në tokë; N = përmes një përçuesi të rrjetit deri te pika e tokëzuar e transformatorit.",
+    "key": "Shkronja e parë = burimi, e dyta = shtëpia."
+   },
+   {
+    "title": "TN-S, TN-C dhe TN-C-S",
+    "text": "Te TN-S, neutrali (N) dhe përçuesi mbrojtës (PE) vijnë të ndarë që nga transformatori. Te TN-C, një përçues i vetëm PEN bën punën e të dyve. Te TN-C-S, rrjeti sjell PEN-in dhe në hyrje të shtëpisë ai ndahet në PE dhe N; pas asaj pike ata nuk bashkohen më kurrë.",
+    "key": "TN-C-S: PEN-i ndahet një herë, në hyrje."
+   },
+   {
+    "title": "TT: elektroda e vet",
+    "text": "Te TT, shtëpia ka elektrodën e vet të tokëzimit, të ndarë nga ajo e rrjetit. Rruga e defektit kalon nëpër dhé, kështu që rryma shpesh nuk mjafton për ta hedhur siguresën automatike. Prandaj te TT mbrojtja kryesore është FID-i, me kushtin RA × IΔn ≤ 50 V (IEC 60364-4-41). Me 30 mA kjo jep teorikisht RA ≤ 1666 Ω; në praktikë synohet shumë më pak.",
+    "key": "TT = FID-i është mbrojtja kryesore."
+   },
+   {
+    "title": "Rregulli i hekurt i PEN-it",
+    "text": "PEN-i nuk ndërpritet, nuk siguruhet dhe nuk kalon kurrë nëpër çelës ose FID. Lejohet vetëm në instalime fikse me prerje së paku 10 mm² bakër ose 16 mm² alumin (IEC 60364-5-54), dhe shënohet verdhë-gjelbër me shenja blu në skaje. Nëse PEN-i këputet, trupat metalikë të pajisjeve mund të marrin tension. Në shtëpi të vjetra hasen priza ku PE është lidhur me N brenda prizës („nulim“): kjo është e rrezikshme.",
+    "key": "PEN: kurrë i ndërprerë, kurrë i ribashkuar."
+   },
+   {
+    "title": "Barazimi i potencialeve (PEB)",
+    "text": "Shina kryesore e tokëzimit lidh bashkë PE-në e instalimit, elektrodën e tokëzimit, tubat metalikë të ujit dhe të gazit, ngrohjen qendrore dhe konstruksionin metalik. Kështu, gjatë një defekti, të gjitha pjesët metalike që mund t'i prekësh njëkohësisht kanë afërsisht të njëjtin potencial, pa diferencë të rrezikshme mes tyre.",
+    "key": "Gjithçka metalike lidhet në shinën kryesore."
+   },
+   {
+    "title": "Zonat në banjo (IEC 60364-7-701)",
+    "text": "Zona 0 është brenda vaskës ose tabakasë së dushit. Zona 1 është mbi zonën 0, deri në 2,25 m nga dyshemeja (ose deri te koka fikse e dushit, nëse është më lart). Zona 2 është 0,60 m përreth zonës 1, deri në 2,25 m. Të gjithë qarqet e banjës kanë FID 30 mA, dhe prizat 230 V vendosen vetëm jashtë zonave 0, 1 dhe 2. Disa vende kanë rregulla më të rrepta, p.sh. Mbretëria e Bashkuar kërkon 3 m nga zona 1.",
+    "key": "0 brenda, 1 sipër, 2 = 60 cm përreth."
+   },
+   {
+    "title": "Shkallët IP (IEC 60529)",
+    "text": "Shifra e parë tregon mbrojtjen nga trupat e ngurtë: 2 = gishti, 5 = pluhuri i kufizuar, 6 = aspak pluhur. Shifra e dytë tregon mbrojtjen nga uji: 0 = asnjë, 4 = spërkatje nga çdo drejtim, 5 = rrymë uji, 7 = zhytje e përkohshme deri 1 m. IP20 = brenda në vend të thatë, IP44 = spërkatje, IP65 = jashtë me rrymë uji, IP67 = zhytje e përkohshme. Në banjo: zona 0 kërkon IPX7, zonat 1 dhe 2 IPX4 (IPX5 aty ku pastrohet me rrymë uji).",
+    "key": "Shifra e dytë = uji: 4 spërkatje, 7 zhytje."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Te sistemi TN-C-S, ku ndahet PEN-i në PE dhe N?",
+    "opts": [
+     "Në çdo prizë",
+     "Në hyrje të instalimit, dhe pas kësaj nuk bashkohen më",
+     "Te ndriçuesi",
+     "Nuk ndahet kurrë"
+    ],
+    "correct": 1,
+    "why": "PEN-i ndahet një herë, në hyrje. Pas kësaj N dhe PE mbeten të ndarë."
+   },
+   {
+    "q": "Te sistemi TT, mbrojtja kryesore nga goditja elektrike është:",
+    "opts": [
+     "Siguresa automatike",
+     "FID-i",
+     "Kablloja më e trashë",
+     "Llamba LED"
+    ],
+    "correct": 1,
+    "why": "Rryma e defektit nëpër dhé është e vogël; FID-i e zbulon edhe atë."
+   },
+   {
+    "q": "Cili veprim me PEN-in është i ndaluar?",
+    "opts": [
+     "Ta ndash në PE dhe N në hyrje",
+     "Ta ndërpresësh me çelës ose siguresë",
+     "Ta shënosh me blu në skaje",
+     "Ta bësh 10 mm² bakër"
+    ],
+    "correct": 1,
+    "why": "PEN-i bart edhe mbrojtjen; nëse ndërpritet, trupat metalikë mund të marrin tension."
+   },
+   {
+    "q": "Ku lejohet priza 230 V në banjo sipas IEC 60364-7-701?",
+    "opts": [
+     "Në zonën 1",
+     "Në zonën 2",
+     "Jashtë zonave 0, 1 dhe 2, me FID 30 mA",
+     "Kudo, nëse është IP44"
+    ],
+    "correct": 2,
+    "why": "Prizat 230 V vendosen jashtë zonave, dhe të gjithë qarqet e banjës kanë FID 30 mA."
+   },
+   {
+    "q": "Deri në çfarë lartësie shkon zona 1 mbi vaskë (pa kokë dushi më lart)?",
+    "opts": [
+     "1,20 m",
+     "2,00 m",
+     "2,25 m",
+     "3,00 m"
+    ],
+    "correct": 2,
+    "why": "Zonat 1 dhe 2 shkojnë deri në 2,25 m nga dyshemeja."
+   },
+   {
+    "q": "Cila IP minimale kërkohet për një ndriçues në zonën 2?",
+    "opts": [
+     "IP20",
+     "IPX4",
+     "IPX7",
+     "Nuk kërkohet"
+    ],
+    "correct": 1,
+    "why": "Zonat 1 dhe 2 kërkojnë së paku IPX4."
+   },
+   {
+    "q": "Shifra 7 në IP67 do të thotë:",
+    "opts": [
+     "Mbrojtje nga spërkatja",
+     "Mbrojtje nga zhytja e përkohshme në ujë",
+     "Mbrojtje nga pluhuri",
+     "Rezistencë ndaj zjarrit"
+    ],
+    "correct": 1,
+    "why": "Shifra e dytë 7 = zhytje e përkohshme (deri 1 m, 30 minuta)."
+   },
+   {
+    "q": "Barazimi kryesor i potencialeve lidh në një shinë:",
+    "opts": [
+     "Vetëm fazat",
+     "PE-në, elektrodën e tokëzimit dhe tubat metalikë të ujit dhe gazit",
+     "Neutralin me fazën",
+     "Vetëm llambat"
+    ],
+    "correct": 1,
+    "why": "Kështu pjesët metalike nuk kanë diferencë tensioni mes tyre gjatë një defekti."
+   }
+  ],
+  "intro": {
+   "goals": [
+    "Dallimi mes TT, TN-S, TN-C dhe TN-C-S",
+    "Rregulli i PEN-it dhe barazimi i potencialeve",
+    "Zonat 0, 1 dhe 2 në banjo dhe shkallët IP"
+   ],
+   "before": "Fazat 8 (FID-i) dhe 11 (trefazori).",
+   "why": "Banjoja është vendi ku trupi i lagur ka rezistencën më të vogël. Sistemi i tokëzimit vendos nëse të shpëton siguresa apo FID-i kur ka defekt.",
+   "devices": [
+    "rcd",
+    "rcbo",
+    "schuko"
+   ],
+   "minutes": 30
+  }
+ },
+ {
+  "title": "Mbrojtja e avancuar",
+  "sub": "Kurbat B, C, D, tipet e FID-it, SPD dhe rënia e tensionit",
+  "simHint": "Zgjidh një skenar, zgjidh mbrojtjen dhe kliko „Kontrollo“. Çdo përgjigje ka shpjegimin e vet.",
+  "cards": [
+   {
+    "title": "Kurba tregon kur hidhet bobina magnetike",
+    "text": "Pjesa termike, që mbron nga mbingarkesa, sillet njëlloj te B, C dhe D. Ndryshon pragu i shkyçjes së menjëhershme (IEC 60898-1): B mes 3 dhe 5 × In, C mes 5 dhe 10 × In, D mes 10 dhe 20 × In.",
+    "key": "B 3–5, C 5–10, D 10–20 × In."
+   },
+   {
+    "title": "Kur B, kur C, kur D",
+    "text": "B: priza, ndriçim dhe kabllo të gjata në shtëpi. C: motorë, kompresorë, pompa, shumë drivera LED në një qark, sepse rryma e nisjes do ta hidhte B-në. D: transformatorë të mëdhenj, makina saldimi, motorë me nisje të rëndë. Sa më e lartë kurba, aq më e madhe duhet të jetë rryma e qarkut të shkurtër: për C së paku 10 × In, që kablloja të shkyçet menjëherë.",
+    "key": "Nisje e madhe → kurbë më e lartë, por kabllo më e shkurtër."
+   },
+   {
+    "title": "Tipet e FID-it: AC, A, F, B",
+    "text": "AC zbulon vetëm rrymë alternative sinusoidale. A zbulon edhe DC pulsuese dhe duron deri 6 mA DC të lëmuar. F është si A, plus frekuenca të përziera nga inverterët njëfazorë, dhe duron deri 10 mA DC. B zbulon edhe DC të lëmuar dhe frekuenca deri 1 kHz.",
+    "key": "AC < A < F < B."
+   },
+   {
+    "title": "Pse inverteri e verbon FID-in AC",
+    "text": "Një defekt në pajisje me inverter (kondicioner, pompë nxehtësie, lavatriçe me motor inverter, inverter solar) mund të japë DC të lëmuar. Ajo e ngop bërthamën magnetike të FID-it dhe atëherë ai nuk hidhet më, as për defekte normale. Prandaj tipi AC lejohet vetëm aty ku dihet që ngarkesa nuk ka DC, dhe disa vende e kanë ndaluar. Për shtëpi minimumi është tipi A; për pajisjet me inverter ndiq manualin (shpesh F ose B).",
+    "key": "Inverter → së paku A, shpesh F ose B."
+   },
+   {
+    "title": "Karikuesi i veturës elektrike",
+    "text": "Sipas IEC 60364-7-722, çdo pikë karikimi ka FID-in e vet 30 mA, së paku tipi A. Për defektet me DC mbi 6 mA duhet ose FID tipi B, ose tipi A bashkë me një pajisje që zbulon 6 mA DC (RDC-DD sipas IEC 62955). Shumë karikues (wallbox) e kanë këtë pajisje brenda; shiko manualin.",
+    "key": "EV: FID i veçantë + mbrojtje nga 6 mA DC."
+   },
+   {
+    "title": "SPD: mbrojtja nga mbitensionet",
+    "text": "Rrufeja dhe ndërrimet në rrjet krijojnë impulse prej mijëra voltësh. SPD-ja i devijon në tokë. Tipi 1 (provuar me impuls 10/350 µs) vendoset në hyrje kur ndërtesa ka rrufepritës. Tipi 2 (8/20 µs) vendoset në tabelën kryesore dhe është mbrojtja bazë. Tipi 3 vendoset pranë pajisjeve të ndjeshme, pas një tipi 2. Ka edhe pajisje të kombinuara tipi 1+2.",
+    "key": "Rrufepritës → tipi 1; tabela → tipi 2; pajisja → tipi 3."
+   },
+   {
+    "title": "Rënia e tensionit dhe mbrojtja",
+    "text": "Kablloja e gjatë ka dy efekte. Tensioni bie (kufijtë 3 % për ndriçim dhe 5 % për të tjerat, sipas aneksit G të IEC 60364-5-52), dhe rryma e qarkut të shkurtër në fund të saj zvogëlohet. Nëse kjo rrymë nuk arrin pragun magnetik (5 × In për B, 10 × In për C), siguresa nuk hidhet në kohë. Kontrolloji të dyja te Veglat.",
+    "key": "Kabllo e gjatë: kontrollo ΔU dhe shkyçjen."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Siguresa me kurbë C hidhet menjëherë kur rryma arrin:",
+    "opts": [
+     "1,45 × In",
+     "3–5 × In",
+     "5–10 × In",
+     "10–20 × In"
+    ],
+    "correct": 2,
+    "why": "Sipas IEC 60898-1, kurba C ka shkyçjen magnetike mes 5 dhe 10 × In."
+   },
+   {
+    "q": "Për një kompresor me rrymë nisjeje të madhe, kurba më e përshtatshme zakonisht është:",
+    "opts": [
+     "B",
+     "C",
+     "Nuk ka rëndësi",
+     "Vetëm FID"
+    ],
+    "correct": 1,
+    "why": "Rryma e nisjes 5–8 × In do ta hidhte B-në; C e duron."
+   },
+   {
+    "q": "Pse FID-i tipi AC nuk rekomandohet për një kondicioner me inverter?",
+    "opts": [
+     "Sepse hidhet shumë shpejt",
+     "Sepse DC e lëmuar nga një defekt mund ta verbojë",
+     "Sepse është më i shtrenjtë",
+     "Sepse kondicioneri nuk ka nevojë për FID"
+    ],
+    "correct": 1,
+    "why": "DC e ngop bërthamën dhe FID-i AC mund të mos hidhet më fare."
+   },
+   {
+    "q": "Karikuesi EV nuk ka zbulim të integruar për 6 mA DC (RDC-DD). Çfarë FID duhet?",
+    "opts": [
+     "Tipi AC",
+     "Tipi A",
+     "Tipi B",
+     "Nuk duhet FID"
+    ],
+    "correct": 2,
+    "why": "Pa RDC-DD, mbrojtja nga DC e lëmuar kërkon FID tipi B (IEC 60364-7-722)."
+   },
+   {
+    "q": "SPD tipi 1 vendoset:",
+    "opts": [
+     "Pranë televizorit",
+     "Në hyrje, kur ndërtesa ka rrufepritës",
+     "Vetëm në banjo",
+     "Pas çdo llambe"
+    ],
+    "correct": 1,
+    "why": "Tipi 1 përballon rrymat e rrufesë (10/350 µs) që hyjnë nga rrufepritësi."
+   },
+   {
+    "q": "Rryma e qarkut të shkurtër në fund të një kabllo është 100 A. Cila siguresë e garanton shkyçjen e menjëhershme?",
+    "opts": [
+     "B16",
+     "C16",
+     "D16",
+     "C20"
+    ],
+    "correct": 0,
+    "why": "B16 kërkon 5 × 16 = 80 A ≤ 100 A. C16 kërkon 160 A, D16 320 A, C20 200 A."
+   },
+   {
+    "q": "Çfarë shton FID-i tipi F krahasuar me tipin A?",
+    "opts": [
+     "Zbulon frekuenca të përziera dhe duron deri 10 mA DC",
+     "Mbron kabllon nga mbingarkesa",
+     "Ka butonin T",
+     "Funksionon pa neutral"
+    ],
+    "correct": 0,
+    "why": "Tipi F është bërë për inverterët njëfazorë."
+   },
+   {
+    "q": "Ku vendoset SPD tipi 3?",
+    "opts": [
+     "Në hyrje para njehsorit",
+     "Pranë pajisjes së ndjeshme, pas një tipi 2",
+     "Në vend të siguresës",
+     "Në elektrodën e tokëzimit"
+    ],
+    "correct": 1,
+    "why": "Tipi 3 është mbrojtja e fundit, afër pajisjes, dhe punon bashkë me tipin 2."
+   }
+  ],
+  "intro": {
+   "goals": [
+    "Kur zgjidhet kurba B, C ose D",
+    "Tipet e FID-it AC, A, F, B dhe pse inverteri e ndryshon zgjedhjen",
+    "SPD tipi 1, 2 dhe 3, dhe lidhja me rënien e tensionit"
+   ],
+   "before": "Fazat 7, 8 dhe 10.",
+   "why": "Pajisjet moderne (inverterë, panele solare, vetura elektrike) e kanë ndryshuar mbrojtjen. Një FID i gabuar mund të duket në rregull dhe të mos hidhet kur duhet.",
+   "devices": [
+    "mcb",
+    "rcd",
+    "rcbo",
+    "spd"
+   ],
+   "minutes": 30
   }
  }
 ];

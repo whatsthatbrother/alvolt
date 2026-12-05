@@ -11,7 +11,7 @@ live, neutral and earth yourself, and a catalog of real devices.
 
 | Part | What it does |
 |---|---|
-| Akademia | 8 phases (volts/amps/ohms → RCD), each with intro, lesson cards, a simulation and an 8-question test. 80 % opens the next phase. Final exam with 16 questions. |
+| Akademia | 13 phases: basics 1–8 (volts/amps/ohms → RCD) and advanced 9–13 (AC, power factor, three-phase, earthing and bathrooms, advanced protection). Each has intro, lesson cards, a simulation and an 8-question test; 80 % opens the next phase. Final exam with 20 questions and a printable certificate. |
 | Simulatori | Eight missions in a room and a distribution board: wire L, N, PE, switch on, measure with a multimeter and voltage tester, find faults (broken neutral, earth leakage), check the installation (0–3 stars). Physical view or IEC 60617 circuit diagram. |
 | Veglat | Voltage drop, cable and breaker sizing (IEC 60364-5-52), Ohm's law, conductor colours. |
 | Katalogu | 15 devices with 3D renders, technical data checked against EN standards and manufacturer datasheets, how to recognise them, common mistakes, safety. |

@@ -1,5 +1,5 @@
 // AL Simulator web app: navigation, router and global shortcuts.
-import { store, icon, MISSION_COUNT } from './util.js';
+import { store, icon, MISSION_COUNT, PHASE_COUNT } from './util.js';
 import { go } from './nav.js';
 import * as academy from './academy.js';
 import * as simulator from './simulator.js';
@@ -37,8 +37,8 @@ function progressHtml() {
   const a = store.passedCount();
   const st = store.totalStars();
   return `<h4>Progresi yt</h4>
-    <div class="prow"><span>Akademia</span><b>${a} / 9 faza</b></div>
-    <div class="bar"><i style="width:${(a / 9) * 100}%"></i></div>
+    <div class="prow"><span>Akademia</span><b>${a} / ${PHASE_COUNT + 1}</b></div>
+    <div class="bar"><i style="width:${(a / (PHASE_COUNT + 1)) * 100}%"></i></div>
     <div class="prow"><span>Simulatori</span><b>★ ${st} / ${MISSION_COUNT * 3}</b></div>
     <div class="bar"><i style="width:${(st / (MISSION_COUNT * 3)) * 100}%"></i></div>
     <p class="keys"><kbd>F1</kbd> ndihmë <kbd>Ctrl</kbd>+<kbd>K</kbd> ose <kbd>/</kbd> kërko</p>`;

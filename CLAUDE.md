@@ -15,8 +15,11 @@ no manufacturer photos (catalog pictures are our own three.js renders).
   missions 6–8); port these to the desktop app before the next Windows release.
 - `docs/app/js/schematic.js` draws the IEC 60617 view; `docs/app/js/tools.js` holds the Veglat calculators
   (tables and formulas cite their IEC clause in the code).
-- Progress lives in localStorage key `alsim.progress.v1` (`best[9]`, `stars[MISSION_COUNT]`). Never rename the key;
-  extend arrays instead.
+- Progress lives in localStorage key `alsim.progress.v1`. Never rename the key; extend arrays instead. Layout since 0.3:
+  `best[0…7]` phases 1–8, `best[8]` final exam, `best[9…13]` phases 9–13 (use `store.best(i)` / `slot(i)`),
+  `stars[MISSION_COUNT]`, `wrong` (review list "phase:question"), `final8`, `name`, `finalDate`, `v: 3`.
+- Academy phases 9–13 and their simulations (`sims2.js`) exist only on the web; port them to the desktop app
+  (academy_content.rs) before the next Windows release.
 - Design tokens in `docs/assets/base.css` (light mode; conductor colours brown/blue/green-yellow are the
   brand band). Font: Archivo variable, self-hosted.
 

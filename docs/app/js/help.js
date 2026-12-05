@@ -31,8 +31,9 @@ const PATH = [
   ['Akademia, fazat 1–4: bazat, faza/neutrali/toka dhe qarku i llambës.', '#/akademia'],
   ['Simulatori, misionet 1–3: lidh vetë llambën, çelësin dhe prizat.', '#/simulatori'],
   ['Akademia, fazat 5–8: paraleli, çelësat alternativë, kabllot, siguresat dhe FID-i.', '#/akademia'],
-  ['Simulatori, misionet 4–5: dhoma e plotë dhe gjetja e gabimeve.', '#/simulatori'],
-  ['Provimi final. Kur të duhet ndonjë pajisje, hape në Katalog.', '#/provimet'],
+  ['Simulatori, misionet 4–8: dhoma e plotë, gjetja e gabimeve, tabela, korridori dhe diagnostikimi.', '#/simulatori'],
+  ['Akademia, fazat 9–13: AC dhe 50 Hz, cos φ, trefazori, tokëzimi dhe banjoja, mbrojtja e avancuar.', '#/akademia'],
+  ['Provimi final dhe certifikata. Kur të duhet ndonjë pajisje, hape në Katalog.', '#/provimet'],
 ];
 
 const SAFETY = [

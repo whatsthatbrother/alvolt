@@ -1,11 +1,41 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "date": "2026-12-05",
   "windows": {
     "url": "download/AL-Simulator-Windows.zip",
     "size_mb": 3.6
   },
   "releases": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-05",
+      "notes": {
+        "sq": [
+          "Akademia ka tani 13 faza: pas bazave (1–8) vjen niveli i avancuar me 5 faza të reja.",
+          "Faza 9: rryma alternative dhe 50 Hz, me osciloskop (230 V efektive, piku 325 V).",
+          "Faza 10: fuqia aktive, reaktive dhe cos φ, me trekëndëshin e fuqisë dhe korrigjimin me kondensator.",
+          "Faza 11: sistemi trefazor 230/400 V, rryma në neutral dhe çfarë ndodh kur neutrali këputet.",
+          "Faza 12: sistemet e tokëzimit (TT, TN-S, TN-C-S), barazimi i potencialeve, zonat në banjo dhe shkallët IP.",
+          "Faza 13: kurbat B/C/D, FID tipi AC/A/F/B, SPD dhe zgjedhja e mbrojtjes për skenarë realë.",
+          "Rishiko gabimet: pyetjet ku gabon ruhen dhe mund t'i përsëritësh.",
+          "Eksporto dhe importo progresin si skedar .json.",
+          "Certifikatë e printueshme pas Provimit final (20 pyetje nga të 13 fazat).",
+          "Progresi ruhet; rezultati i provimit të vjetër me 8 faza shfaqet veç."
+        ],
+        "en": [
+          "The Academy now has 13 phases: after the basics (1–8) comes an advanced level with 5 new phases.",
+          "Phase 9: alternating current and 50 Hz, with an oscilloscope (230 V RMS, 325 V peak).",
+          "Phase 10: active, reactive and apparent power and cos φ, with the power triangle and capacitor correction.",
+          "Phase 11: the 230/400 V three-phase system, neutral current and what a broken neutral does.",
+          "Phase 12: earthing systems (TT, TN-S, TN-C-S), equipotential bonding, bathroom zones and IP ratings.",
+          "Phase 13: B/C/D curves, RCD types AC/A/F/B, SPDs and choosing protection for real cases.",
+          "Review mistakes: wrong answers are saved so you can practise them again.",
+          "Export and import progress as a .json file.",
+          "Printable certificate after the final exam (20 questions from all 13 phases).",
+          "Progress is kept; the score of the old 8-phase final is shown separately."
+        ]
+      }
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-05",

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 – 2026-12-05
+
+Web app and site (the Windows build is still 0.1).
+
+- Academy phases 9–13 (advanced level), each with intro, lesson cards, an SVG simulation and an 8-question test:
+  9 AC and 50 Hz (oscilloscope with RMS/peak lines and a time cursor), 10 P/Q/S and cos φ (power triangle, current
+  vs cos φ, capacitor correction Qc = P(tan φ1 − tan φ2)), 11 three-phase 230/400 V (phasors, neutral current,
+  broken neutral solved with Millman's theorem for resistive loads), 12 earthing systems and bathroom zones
+  (IEC 60364-7-701 floor plan, IEC 60529 IP codes), 13 MCB curves, RCD types, SPD and EV charging
+  (IEC 60898-1, IEC 60364-7-722) as six scenarios. Simulations live in `sims2.js`.
+- Progress: phases 9–13 are stored in `best[9…13]`; `best[8]` stays the final exam. Saves without `v: 3` move the
+  old 8-phase final score to `final8`. New fields: `wrong` (review list), `name`, `finalDate`.
+- Final exam: 20 questions, at least one from every phase; unlocks after all 13 phases.
+- Provimet: review of wrong answers (`#/provimet/rishiko`), export/import of progress as JSON (validated with the
+  same sanitiser as localStorage), printable certificate (`#/provimet/certifikata`, A4 landscape print CSS).
+
 ## 0.2.0 – 2026-12-05
 
 Web app and site (the Windows build is still 0.1).

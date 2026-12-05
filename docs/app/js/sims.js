@@ -1,5 +1,6 @@
-// The eight hands-on simulations of the Akademia (one per phase).
+// Hands-on simulations of the Akademia, one per phase (phases 9–13 live in sims2.js).
 import { esc, shuffle } from './util.js';
+import { ADV_SIMS } from './sims2.js';
 
 const C = {
   ink: '#17202c', muted: '#5b6573', faint: '#8a939e', line: '#c6cdd1', sunk: '#edf0ef', paper: '#ffffff',
@@ -69,7 +70,7 @@ export function tripZone(i, inom) {
 // ---------------------------------------------------------------- mount
 
 export function mountSim(el, phase) {
-  const sims = [sim1, sim2, sim3, sim4, sim5, sim6, sim7, sim8];
+  const sims = [sim1, sim2, sim3, sim4, sim5, sim6, sim7, sim8, ...ADV_SIMS];
   el.className = 'sim';
   return sims[phase](el);
 }

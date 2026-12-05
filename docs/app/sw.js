@@ -1,8 +1,8 @@
 // Offline cache for the web app. Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'alsim-0.2.0';
+const VERSION = 'alsim-0.3.0';
 const FILES = [
   './', './index.html', './app.css', './manifest.webmanifest',
-  './js/main.js', './js/nav.js', './js/util.js', './js/content.js', './js/academy.js', './js/sims.js',
+  './js/main.js', './js/nav.js', './js/util.js', './js/content.js', './js/academy.js', './js/sims.js', './js/sims2.js',
   './js/model.js', './js/schematic.js', './js/simulator.js', './js/tools.js', './js/catalog.js', './js/exams.js', './js/help.js',
   '../assets/base.css', '../assets/icon.svg', '../assets/icon-192.png',
   '../assets/fonts/archivo-latin-standard-normal.woff2', '../assets/fonts/archivo-latin-ext-standard-normal.woff2',
