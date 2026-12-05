@@ -2,7 +2,7 @@
 // instruments and check the work. Two views: physical and circuit diagram (IEC 60617).
 import {
   KIND, COLOR_NAME, termPos, isTop, liveNets, lampLit, hasPe, isShort, check, rcdTrip, RCD_REASON,
-  measureVoltage, measureResistance, tester, designations, hasSupply, MISSIONS, ROADMAP, MISSION_PHASE,
+  measureVoltage, measureResistance, tester, potentialAt, designations, hasSupply, MISSIONS, ROADMAP, MISSION_PHASE,
 } from './model.js';
 import { background as schBackground, symbol as schSymbol } from './schematic.js';
 import { store, esc, icon, stars } from './util.js';
@@ -68,7 +68,7 @@ function freshEditor(i) {
     comps: m.comps.map((c) => ({ ...c })),
     wires: copyWires(m.wires),
     undo: [], color: 'L', tool: 'wire', pending: null, power: false, tripped: false, report: null,
-    probe: [], reading: null, testMark: null, sel: null,
+    probe: [], reading: null, testMark: null, sel: null, mmode: 'R',
   };
 }
 
@@ -107,6 +107,7 @@ function mission(view, i) {
           <div class="tools instr" role="group" aria-label="Instrumentet">
             <button class="btn" data-t="meter">${icon('meter')}Multimetër</button>
             <button class="btn" data-t="tester">${icon('tester')}Fazometër</button>
+            <span class="mmode" role="group" aria-label="Funksioni i multimetrit"><button data-mm="V" title="Tension alternativ">V~</button><button data-mm="R" title="Rezistencë dhe vazhdueshmëri">Ω</button></span>
             <output class="lcd" id="lcd" aria-live="polite"></output>
           </div>
           <div class="acts">
@@ -385,7 +386,7 @@ function mission(view, i) {
 
     // status line
     const hint = ed.tool === 'del' ? 'Mjeti: FSHI – kliko mbi një përçues për ta hequr'
-      : ed.tool === 'meter' ? `Multimetri ${ed.power ? '(V~, me rrymë)' : '(Ω, pa rrymë)'}: kliko ${ed.probe.length === 1 ? 'terminalin e dytë (COM)' : 'terminalin e parë (+)'}`
+      : ed.tool === 'meter' ? `Multimetri ${ed.mmode === 'V' ? '(V~)' : '(Ω, vetëm pa tension)'}: kliko ${ed.probe.length === 1 ? 'terminalin e dytë (COM)' : 'terminalin e parë (+)'}`
       : ed.tool === 'tester' ? 'Fazometri: kliko një terminal'
       : ed.pending ? 'Tani kliko terminalin e dytë (Esc ose klik i djathtë = anulo)'
       : `Mjeti: përçues ${COLOR_NAME[ed.color]} – kliko një terminal për të filluar`;
@@ -394,15 +395,18 @@ function mission(view, i) {
 
     // footer: a message, or the device under the pointer / the selected one
     const shown = hoverComp !== null ? hoverComp : ed.sel;
+    // mission 8: the replace button stays reachable while a message is shown
+    const repBtn = shown !== null && shown !== undefined && canReplace && ed.comps[shown].kind === 'Lamp'
+      ? `<button class="btn sm" data-act="replace" data-ci="${shown}">Ndërro ndriçuesin</button>` : '';
     if (toastMsg) {
       foot.className = `roomfoot msg ${toastMsg.kind}`;
-      foot.innerHTML = `${icon(toastMsg.kind === 'ok' ? 'check' : toastMsg.kind === 'info' ? 'info' : 'warn')}<span>${esc(toastMsg.msg)}</span>`;
+      foot.innerHTML = `${icon(toastMsg.kind === 'ok' ? 'check' : toastMsg.kind === 'info' ? 'info' : 'warn')}<span>${esc(toastMsg.msg)}</span>${repBtn}`;
     } else if (shown !== null && shown !== undefined) {
       const c = ed.comps[shown], k = KIND[c.kind];
       foot.className = 'roomfoot dev';
       foot.innerHTML = `<span><b>${sch ? `${des[shown]} ` : ''}${esc(c.label)}</b> · ${esc(k.name)}</span>
         ${k.catalog ? `<a class="chip" href="#/katalogu/${k.catalog}">Shiko në Katalog</a><kbd>F1</kbd>` : ''}
-        ${canReplace && c.kind === 'Lamp' ? `<button class="btn sm" data-act="replace" data-ci="${shown}">Ndërro ndriçuesin</button>` : ''}`;
+        ${repBtn}`;
     } else {
       foot.className = 'roomfoot';
       foot.innerHTML = `<span>${touchMode ? 'Prek një pajisje për ta zgjedhur.' : "Kalo me miun mbi një pajisje (F1 = Katalogu). Kliko çelësat dhe siguresat për t'i ndezur ose fikur."}</span>`;
@@ -414,9 +418,14 @@ function mission(view, i) {
     view.querySelector('[data-t="undo"]').disabled = ed.undo.length === 0;
     view.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === viewMode));
     const lcd = view.querySelector('#lcd');
-    lcd.hidden = !(ed.tool === 'meter' || ed.tool === 'tester');
-    lcd.className = `lcd ${ed.reading && ed.reading.cls ? ed.reading.cls : ''}`;
-    lcd.textContent = ed.reading ? ed.reading.text : ed.tool === 'tester' ? '–' : ed.power ? 'V~  – – –' : 'Ω  – – –';
+    // the display keeps its place in the toolbar (no layout shift); it is dimmed while no instrument is in use
+    const instr = ed.tool === 'meter' || ed.tool === 'tester';
+    lcd.className = `lcd ${instr ? '' : 'off'} ${instr && ed.reading && ed.reading.cls ? ed.reading.cls : ''}`;
+    lcd.textContent = !instr ? '– – –' : ed.reading ? ed.reading.text : ed.tool === 'tester' ? '–' : ed.mmode === 'V' ? 'V~  – – –' : 'Ω  – – –';
+    view.querySelectorAll('[data-mm]').forEach((b) => {
+      b.classList.toggle('on', ed.tool === 'meter' && ed.mmode === b.dataset.mm);
+      b.disabled = ed.tool !== 'meter';
+    });
     const pw = view.querySelector('#power');
     pw.textContent = board ? (ed.power ? 'Fik çelësin kryesor' : 'Ndiz çelësin kryesor') : ed.power ? 'Ule siguresën' : 'Ngre siguresën';
     pw.classList.toggle('isup', ed.power);
@@ -447,15 +456,28 @@ function mission(view, i) {
     if (same(ed.probe[0], t)) return;
     ed.probe.push(t);
     const [a, b] = ed.probe;
-    if (ed.power) {
-      const r = measureVoltage(ed.comps, ed.wires, srcLive(), a, b);
+    const live = srcLive();
+    // terminals of the supply (before the main switch) are live whatever the main switch does
+    const atSupply = [a, b].some((t) => ed.comps[t.c].kind === 'Supply');
+    if (ed.mmode === 'V') {
+      const r = live ? measureVoltage(ed.comps, ed.wires, live, a, b) : { v: 0, text: '0 V~', note: 'Instalimi është pa tension.' };
       ed.reading = { text: r.text, cls: r.v > 0 ? 'hot' : '' };
-      say(`${termName(a)} – ${termName(b)}: ${r.text}. ${r.note}`, r.v > 0 ? 'warn' : 'info');
-    } else {
-      const r = measureResistance(ed.comps, ed.wires, a, b);
-      ed.reading = { text: `${r.text}${r.beep ? '  ♪ bip' : ''}`, cls: r.beep ? 'beep' : '' };
-      say(`${termName(a)} – ${termName(b)}: ${r.text}${r.beep ? ' (bip)' : ''}. ${r.note}`, r.r >= 8000 && r.r < Infinity ? 'bad' : 'info');
+      const warnIn = atSupply && !ed.power && live ? ' Kujdes: hyrja para çelësit kryesor është gjithmonë nën tension!' : '';
+      say(`${termName(a)} – ${termName(b)}: ${r.text}. ${r.note}${warnIn}`, r.v > 0 || warnIn ? 'warn' : 'info');
+      return;
     }
+    // ohmmeter: never on live parts (EN 50110: first isolate and verify that the circuit is dead)
+    const pa = potentialAt(ed.comps, ed.wires, live, a), pb = potentialAt(ed.comps, ed.wires, live, b);
+    if (pa === 'L' || pa === 'N' || pb === 'L' || pb === 'N') {
+      ed.reading = { text: 'STOP', cls: 'danger' };
+      say(atSupply
+        ? 'RREZIK: Mos mat Ω/vazhdueshmëri nën tension 230 V~ te hyrja! Hyrja para çelësit kryesor është gjithmonë nën tension: këtu mat vetëm në V~.'
+        : 'RREZIK: Mos mat Ω/vazhdueshmëri në një qark nën tension! Fik çelësin kryesor (ose ule siguresën), kontrollo në V~ që s\'ka tension, pastaj mat Ω.', 'bad');
+      return;
+    }
+    const r = measureResistance(ed.comps, ed.wires, a, b);
+    ed.reading = { text: `${r.text}${r.beep ? '  ♪ bip' : ''}`, cls: r.beep ? 'beep' : '' };
+    say(`${termName(a)} – ${termName(b)}: ${r.text}${r.beep ? ' (bip)' : ''}. ${r.note}`, r.r >= 8000 && r.r < Infinity ? 'bad' : 'info');
   };
 
   // ---------------------------------------------------- input
@@ -469,6 +491,7 @@ function mission(view, i) {
     ed.tripped = false;
     ed.pending = null;
     ed.reading = null; ed.probe = []; ed.testMark = null;
+    ed.mmode = on ? 'V' : 'R';
     syncMain();
     if (!ed.power) { say(board ? 'Çelësi kryesor u fik.' : 'Siguresa poshtë: instalimi është pa tension.', 'info'); return; }
     if (!protect()) say(board ? 'Çelësi kryesor u ndez: tabela është nën tension. Mos prek përçuesit!' : 'Siguresa lart: instalimi është nën tension. Mos prek përçuesit!', 'warn');
@@ -547,6 +570,9 @@ function mission(view, i) {
     else if (['del', 'meter', 'tester'].includes(b.dataset.t)) {
       ed.tool = ed.tool === b.dataset.t ? 'wire' : b.dataset.t;
       ed.pending = null; ed.probe = []; ed.reading = null; ed.testMark = null;
+      if (ed.tool === 'meter') ed.mmode = ed.power ? 'V' : 'R';
+    } else if (b.dataset.mm) {
+      if (ed.tool === 'meter') { ed.mmode = b.dataset.mm; ed.probe = []; ed.reading = null; }
     } else if (b.dataset.t === 'undo') {
       if (!blocked() && ed.undo.length) { ed.wires = ed.undo.pop(); ed.report = null; }
     } else if (b.dataset.t === 'reset') {

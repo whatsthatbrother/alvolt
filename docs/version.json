@@ -1,11 +1,37 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "date": "2026-12-05",
   "windows": {
     "url": "download/AL-Simulator-Windows.zip",
     "size_mb": 3.6
   },
   "releases": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-05",
+      "notes": {
+        "sq": [
+          "Multimetri ka çelës V~ / Ω. Te hyrja, para çelësit kryesor, mat tensionin edhe kur çelësi është i fikur, dhe refuzon matjen Ω nën tension (EN 50110).",
+          "Misioni 8: butoni „Ndërro ndriçuesin“ shfaqet edhe kur ka mesazh në fund të dhomës.",
+          "FID-i hidhet edhe kur neutrali i një prize merret para FID-it (priza provohet me ngarkesë).",
+          "Simulimi i kabllos dhe siguresës: butona për mbingarkesë të rëndë (61 A) dhe qark të shkurtër (250 A), që të shihet zona magnetike.",
+          "Rënia e tensionit: gjatësia shfaqet me decimale (40,5 m) dhe nuk shfaqet më tension negativ.",
+          "Banjoja: zona 2 ka qoshe të rrumbullakosura 0,60 m si te IEC 60364-7-701.",
+          "Ekrani i multimetrit e ka vendin e vet: shiriti i veglave nuk lëviz më. Etiketat -Q1, -F1… në skemë nuk prekin përçuesit.",
+          "Ndihma tregon versionin e saktë."
+        ],
+        "en": [
+          "The multimeter has a V~ / Ω switch. At the supply, before the main switch, it reads voltage even with the main switch off, and refuses Ω on live parts (EN 50110).",
+          "Mission 8: the „Replace luminaire“ button stays visible while a message is shown.",
+          "The RCD also trips when a socket's neutral is taken before the RCD (the socket is tested with a load).",
+          "Cable and breaker simulation: buttons for a heavy overload (61 A) and a short circuit (250 A) to reach the magnetic zone.",
+          "Voltage drop: the length keeps its decimals (40.5 m) and no negative voltage is shown.",
+          "Bathroom: zone 2 has 0.60 m rounded corners as in IEC 60364-7-701.",
+          "The multimeter display keeps its place: the toolbar no longer shifts. Designations -Q1, -F1… in the diagram no longer touch the conductors.",
+          "Help shows the correct version."
+        ]
+      }
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-05",

@@ -455,21 +455,26 @@ function sim12(el) {
     <p class="muted small">Sipas IEC 60364-7-701: zona 1 shkon deri në 2,25 m ose deri te koka fikse e dushit nëse është më lart (këtu supozojmë që nuk është). Të gjithë qarqet e banjës kanë FID 30 mA. Rregulloret kombëtare mund të jenë më të rrepta.</p>`;
   const SC = 1.6, OX = 14, OY = 14, RW = 300, RH = 250; // room in cm
   const geo = () => (st.layout === 'tub' ? { x: 0, y: 0, w: 170, h: 75, name: 'Vaska' } : { x: 0, y: 0, w: 90, h: 90, name: 'Tabakaja e dushit' });
-  const zoneAt = (cx, cy, h) => {
+  const inFoot = (cx, cy) => { const g = geo(); return cx >= g.x && cx <= g.x + g.w && cy >= g.y && cy <= g.y + g.h; };
+  // zone 2 reaches 0,60 m from the edge of zone 1 in every direction: the Euclidean distance to the
+  // footprint rectangle, so its outline has rounded corners of radius 0,60 m
+  const distToFoot = (cx, cy) => {
     const g = geo();
-    const inFoot = cx >= g.x && cx <= g.x + g.w && cy >= g.y && cy <= g.y + g.h;
-    const inBand = cx >= g.x - 60 && cx <= g.x + g.w + 60 && cy >= g.y - 60 && cy <= g.y + g.h + 60;
+    const dx = Math.max(g.x - cx, 0, cx - (g.x + g.w)), dy = Math.max(g.y - cy, 0, cy - (g.y + g.h));
+    return Math.hypot(dx, dy);
+  };
+  const zoneAt = (cx, cy, h) => {
     if (h === 'high') return 'out';
-    if (inFoot) return h === 'in' ? 0 : 1;
-    return inBand ? 2 : 'out';
+    if (inFoot(cx, cy)) return h === 'in' ? 0 : 1;
+    return distToFoot(cx, cy) <= 60 ? 2 : 'out';
   };
   const stage = el.querySelector('#s12');
   const draw = () => {
     const g = geo(), X = (v) => OX + v * SC, Y = (v) => OY + v * SC;
     let s = `<rect x="${X(0)}" y="${Y(0)}" width="${RW * SC}" height="${RH * SC}" fill="#fbfcfb" stroke="${C.ink}" stroke-width="5"/>`;
-    // zone 2 band, zone 1 footprint, zone 0
-    const bx = Math.max(0, g.x - 60), by = Math.max(0, g.y - 60), bw = Math.min(RW, g.x + g.w + 60) - bx, bh = Math.min(RH, g.y + g.h + 60) - by;
-    s += `<rect x="${X(bx)}" y="${Y(by)}" width="${bw * SC}" height="${bh * SC}" fill="#e6f0fb" stroke="#8fb3e3" stroke-dasharray="6 4"/>`;
+    // zone 2: the footprint grown by 0,60 m with rounded corners (same rule as zoneAt), cut by the walls
+    s += `<clipPath id="room12"><rect x="${X(0)}" y="${Y(0)}" width="${RW * SC}" height="${RH * SC}"/></clipPath>`;
+    s += `<rect clip-path="url(#room12)" x="${X(g.x - 60)}" y="${Y(g.y - 60)}" width="${(g.w + 120) * SC}" height="${(g.h + 120) * SC}" rx="${60 * SC}" ry="${60 * SC}" fill="#e6f0fb" stroke="#8fb3e3" stroke-dasharray="6 4"/>`;
     s += `<rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w * SC}" height="${g.h * SC}" fill="#c9dcf5" stroke="#5b8fd6" stroke-width="1.5"/>`;
     s += `<rect x="${X(g.x) + 10}" y="${Y(g.y) + 10}" width="${g.w * SC - 20}" height="${g.h * SC - 20}" rx="${st.layout === 'tub' ? 24 : 6}" fill="#9cc0ee" stroke="#3f74c4"/>`;
     s += tx(X(g.x + g.w / 2), Y(g.y + g.h / 2) - 8, `${g.name}`, { size: 13, anchor: 'middle', weight: 750, col: '#1c3f73' });
@@ -519,8 +524,16 @@ function sim12(el) {
     const cx = (pt.x - OX) / SC, cy = (pt.y - OY) / SC;
     if (cx < 4 || cy < 4 || cx > RW - 4 || cy > RH - 4) return;
     if (st.items.length >= 12) st.items.shift();
+    // "inside the tub" only exists above the tub: elsewhere the height falls back to the wall, up to 2,25 m
+    let note = '';
+    if (st.h === 'in' && !inFoot(cx, cy)) {
+      st.h = 'low';
+      setSeg(el, 'h', 'low');
+      note = 'Kjo pikë është jashtë vaskës, prandaj lartësia u kthye në \u201eNë mur, deri 2,25 m\u201c.';
+    }
     st.items.push({ dev: st.dev, x: Math.round(cx), y: Math.round(cy), h: st.h });
     draw();
+    if (note) el.querySelector('#s12m').insertAdjacentHTML('afterbegin', status(note, 'info'));
   });
   draw();
 }

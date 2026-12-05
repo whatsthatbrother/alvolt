@@ -117,7 +117,11 @@ const isLoad = (c) => c.kind === 'Lamp' || c.kind === 'Socket';
 export function rcdTrip(comps, wires, srcLive, panelRcd) {
   if (!srcLive) return null;
   const n = liveNets(comps, wires);
-  const lit = comps.map((c, i) => c.kind === 'Lamp' && lampLit(n, i));
+  // loads that draw current: lit lamps, and sockets with the simulator's test plug in (their L is live and
+  // their N terminal returns to the neutral or, wrongly, to earth)
+  const lit = comps.map((c, i) => (c.kind === 'Lamp' && lampLit(n, i))
+    || (c.kind === 'Socket' && n.term(i, 0) === n.srcNet(0) && n.term(i, 0) !== n.term(i, 1)
+      && (n.term(i, 1) === n.srcNet(1) || n.term(i, 1) === n.srcNet(2))));
   const leakLive = comps.some((c, i) => c.fault === 'leak' && n.term(i, 0) === n.srcNet(0));
   const r = comps.findIndex((c) => c.kind === 'RCD');
   if (panelRcd) {
@@ -132,7 +136,7 @@ export function rcdTrip(comps, wires, srcLive, panelRcd) {
   for (let k = 0; k < comps.length; k++) {
     if (!lit[k]) continue;
     const lVia = n0.term(k, 0) === lout, nVia = n0.term(k, 1) === nout;
-    if (lVia !== nVia) return 'imbalance';
+    if (lVia !== nVia) return comps[k].kind === 'Socket' ? 'socket' : 'imbalance';
     if (nVia) anyVia = true;
   }
   if (anyVia && nout === n0.srcNet(2)) return 'npe';
@@ -144,6 +148,7 @@ export const RCD_REASON = {
   imbalance: 'FID-i u hodh: rryma që shkon nëpër fazë nuk kthehet e gjitha nëpër neutralin e FID-it. Neutrali i këtij qarku është lidhur para FID-it (ose në një FID tjetër).',
   npe: 'FID-i u hodh: neutrali dhe toka janë bashkuar pas FID-it, kështu një pjesë e rrymës kthehet nëpër PE.',
   leak: 'FID-i u hodh: rrjedhje në tokë – rrymë ikën nga faza në trupin metalik (PE) të një pajisjeje.',
+  socket: 'FID-i u hodh sapo priza mori ngarkesën e provës: faza e prizës kalon nëpër FID, por neutrali i saj kthehet para FID-it (ose në tokë). FID-i e sheh këtë si rrymë që ikën. Lidhe N-në e prizës te shina N pas FID-it.',
 };
 
 // ---------------------------------------------------------------- instruments
@@ -179,6 +184,12 @@ export function measureVoltage(comps, wires, srcLive, ta, tb) {
   if (pa === pb) return { v: 0, text: '0 V~', note: `Të dyja pikat janë në të njëjtin potencial (${POT_NAME[pa]}).` };
   if (pa === 'L' || pb === 'L') return { v: 230, text: '230 V~', note: `Mes fazës dhe ${POT_GEN[pa === 'L' ? pb : pa]} ka tension të plotë.` };
   return { v: 0, text: '≈ 0 V~', note: 'Mes neutralit dhe tokës ka afër 0 V (ato bashkohen te transformatori).' };
+}
+
+// potential of one terminal: 'L', 'N', 'E' or null when it is not connected to an energised source
+export function potentialAt(comps, wires, srcLive, t) {
+  const n = liveNets(comps, wires);
+  return potentials(comps, n, srcLive).get(n.term(t.c, t.t)) || null;
 }
 
 export function tester(comps, wires, srcLive, t) {
@@ -319,7 +330,7 @@ export function check(comps, wires, goals, opts = {}) {
     if (expected === null) dangling++;
     else if (expected !== w.color) badColor++;
   }
-  if (badColor > 0) warn(`${badColor} përçues kanë ngjyrë të gabuar. Rregulli: faza kafe, neutrali blu, toka verdhë-jeshile. Ngjyrat e gabuara mashtrojnë elektricistin e ardhshëm.`);
+  if (badColor > 0) warn(`${badColor === 1 ? '1 përçues ka' : `${badColor} përçues kanë`} ngjyrë të gabuar. Rregulli: faza kafe, neutrali blu, toka verdhë-jeshile. Ngjyrat e gabuara mashtrojnë elektricistin e ardhshëm.`);
   else if (live.length) ok('Ngjyrat e përçuesve janë të sakta.');
   if (dangling > 0) warn(`${dangling} përçues nuk lidhen me tabelën (tela të tepërt ose të harruar).`);
 

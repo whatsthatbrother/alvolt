@@ -44,7 +44,22 @@ const SAFETY = [
   'Mbuloji pjesët pranë që mbeten nën tension.',
 ];
 
+// version shown in "Rreth programit": read from ../version.json, with the release number as fallback
+const FALLBACK_VERSION = '0.3.1';
+let appVersion = FALLBACK_VERSION;
+let versionAsked = null;
+function loadVersion() {
+  if (!versionAsked) {
+    versionAsked = fetch('../version.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && typeof d.version === 'string' && /^\d+\.\d+\.\d+$/.test(d.version)) appVersion = d.version; })
+      .catch(() => {});
+  }
+  return versionAsked;
+}
+
 export function render(view) {
+  loadVersion().then(() => { const b = view.querySelector('#appver'); if (b) b.textContent = appVersion; });
   view.innerHTML = `
     <header class="head">
       <h1>Ndihma</h1>
@@ -89,7 +104,7 @@ export function render(view) {
       </section>
       <section class="panel wide quiet">
         <h2>Rreth programit</h2>
-        <p>AL Simulator 0.1 në shfletues. Progresi ruhet vetëm në këtë pajisje. Programi për Windows dhe shënimet e versioneve janë te <a href="../">faqja kryesore</a>.</p>
+        <p>AL Simulator <b id="appver">${esc(appVersion)}</b> në shfletues. Progresi ruhet vetëm në këtë pajisje. Programi për Windows dhe shënimet e versioneve janë te <a href="../">faqja kryesore</a>.</p>
         <p class="note warn">${icon('warn')}<span>Ky program është për të mësuar si funksionon elektrika. Puna në instalimet 230/400 V kërkon kujdes, vegla të duhura dhe, sipas rregullave në Kosovë, elektricist të licencuar.</span></p>
       </section>
     </div>`;

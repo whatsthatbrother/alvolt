@@ -138,6 +138,10 @@ export function symbol(c, rect, { power, lit, designation, breaker, rcd }) {
     default:
       break;
   }
-  s += txt(x - 4, y + 12, designation, 'end', 'sc-d');
+  // designation beside the symbol, clear of the conductors: wires that detour around a device run 12–26 px
+  // left of the device they enter, so the label goes to the right (busbars and the supply keep the left side)
+  if (c.kind === 'BarN' || c.kind === 'BarPE') s += txt(x - 8, y + h / 2 + 4, designation, 'end', 'sc-d');
+  else if (c.kind === 'Supply' || c.kind === 'Panel') s += txt(x - 4, y + 12, designation, 'end', 'sc-d');
+  else s += txt(x + w + 5, y + 14, designation, 'start', 'sc-d');
   return s;
 }

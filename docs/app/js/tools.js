@@ -5,6 +5,8 @@ import { esc, icon } from './util.js';
 import { go } from './nav.js';
 
 const f = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '–');
+// an input value as typed, without trailing zeros: 40 → "40", 40,5 → "40,5", 2,5 → "2,5"
+const fin = (v) => (Number.isFinite(v) ? String(Number(v.toFixed(3))).replace('.', ',') : '–');
 const num = (s) => {
   const v = Number(String(s).trim().replace(/\s/g, '').replace(',', '.'));
   return Number.isFinite(v) ? v : NaN;
@@ -107,12 +109,14 @@ function dropTool(el) {
     const sStd = SECTIONS.find((s) => s >= sNeed - 1e-9);
     res.innerHTML = `
       <div class="big3"><span><small>Rryma I<sub>B</sub></small><b>${f(I, 2)} A</b></span><span><small>Rënia ΔU</small><b>${f(r.dU, 2)} V</b></span><span class="${okk ? 'okv' : 'badv'}"><small>ΔU %</small><b>${f(r.pct, 2)} %</b></span></div>
-      <p class="note ${okk ? 'ok' : 'bad'}">${icon(okk ? 'check' : 'warn')}<span>${okk ? `Brenda kufirit ${lim} % për ${st.use === 'light' ? 'ndriçim' : 'priza dhe pajisje'}.` : `Mbi kufirin ${lim} %. Pajisjet marrin vetëm ${f(230 - r.dU, 1)} V në vend të 230 V.`}</span></p>
+      <p class="note ${okk ? 'ok' : 'bad'}">${icon(okk ? 'check' : 'warn')}<span>${okk ? `Brenda kufirit ${lim} % për ${st.use === 'light' ? 'ndriçim' : 'priza dhe pajisje'}.` : (r.pct >= 100
+        ? `Tensioni në ngarkesë: 0 V (e pamundur fizikisht — ΔU % ≥ 100 %, zvogëlo gjatësinë ose rrit seksionin e kabllos!)`
+        : `Mbi kufirin ${lim} %. Pajisjet marrin vetëm ${f(230 - r.dU, 1)} V në vend të 230 V.`)}</span></p>
       ${!okk ? `<p>Seksioni më i vogël që e plotëson kufirin: <b>${sStd ? `${String(sStd).replace('.', ',')} mm²` : 'mbi 95 mm² – shkurto linjën ose ndaje ngarkesën'}</b>${sStd ? ` (llogaritur ${f(sNeed, 2)} mm²)` : ''}.</p>` : ''}
       ${st.phase === '3' ? `<p class="muted small">Në 3-fazor ΔU është rënia faze–neutral (krahasuar me 230 V). Mes dy fazave: √3 × ${f(r.dU, 2)} = ${f(Math.sqrt(3) * r.dU, 2)} V.</p>` : ''}
       <h3>Llogaritja</h3>
       <div class="formula">ΔU = b · (ρ<sub>1</sub> · L / S · cos φ + λ · L · sin φ) · I<sub>B</sub></div>
-      <div class="formula sub">= ${r.b} · (${f(RHO[st.mat], 4)} · ${f(L, 0)} / ${f(S, 1)} · ${f(cos, 2)} + 0,00008 · ${f(L, 0)} · ${f(r.sin, 2)}) · ${f(I, 2)} = <b>${f(r.dU, 2)} V</b></div>
+      <div class="formula sub">= ${r.b} · (${f(RHO[st.mat], 4)} · ${fin(L)} / ${fin(S)} · ${f(cos, 2)} + 0,00008 · ${fin(L)} · ${f(r.sin, 2)}) · ${f(I, 2)} = <b>${f(r.dU, 2)} V</b></div>
       <div class="formula sub">ΔU % = 100 · ΔU / 230 = <b>${f(r.pct, 2)} %</b></div>
       <p class="muted small">b = 2 për 1-fazor (shkon dhe kthehet), b = 1 për 3-fazor të balancuar. ${st.mode === 'P' ? (st.phase === '3' ? 'I = P / (√3 · 400 · cos φ).' : 'I = P / (230 · cos φ).') : ''}</p>`;
   };
@@ -179,7 +183,7 @@ function sizingTool(el) {
       <ul class="checks">
         <li class="chk-ok">${icon('check')}<span>I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>: ${f(Ib, 1)} A ≤ ${In} A ≤ ${f(Iz, 1)} A</span></li>
         <li class="chk-ok">${icon('check')}<span>I<sub>2</sub> = 1,45 · I<sub>n</sub> = ${f(1.45 * In, 1)} A ≤ 1,45 · I<sub>z</sub> = ${f(1.45 * Iz, 1)} A (vlen vetvetiu për siguresat automatike)</span></li>
-        <li class="${ok3 ? 'chk-ok' : 'chk-bad'}">${icon(ok3 ? 'check' : 'warn')}<span>Rënia e tensionit në ${f(L, 0)} m: ${f(r.pct, 2)} % ${ok3 ? '≤' : '>'} ${lim} %</span></li>
+        <li class="${ok3 ? 'chk-ok' : 'chk-bad'}">${icon(ok3 ? 'check' : 'warn')}<span>Rënia e tensionit në ${fin(L)} m: ${f(r.pct, 2)} % ${ok3 ? '≤' : '>'} ${lim} %</span></li>
       </ul>
       ${k > kIz ? `<p class="note info">${icon('info')}<span>Nga rryma mjafton ${String(IZ_SIZES[kIz]).replace('.', ',')} mm², por për shkak të gjatësisë u zgjodh ${String(S).replace('.', ',')} mm² që rënia e tensionit të mbetet nën ${lim} %.</span></p>` : ''}
       ${!ok3 ? `<p class="note bad">${icon('warn')}<span>Edhe me 25 mm² rënia mbetet mbi ${lim} %. Shkurto linjën ose ndaje qarkun.</span></p>` : ''}

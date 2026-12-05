@@ -411,23 +411,27 @@ function sim6(el) {
 const CABLES = [['1,5 mm²', 13], ['2,5 mm²', 20], ['4 mm²', 27], ['6 mm²', 34]];
 const BREAKERS = [10, 16, 20, 25, 32];
 function sim7(el) {
-  let load = 2000, cab = 1, brk = 1;
+  // fault: a current set directly (heavy overload or short circuit) instead of the slider's load
+  let load = 2000, cab = 1, brk = 1, fault = null;
   el.innerHTML = `<div class="stage" id="s7"></div>
     <div class="ctrls">
       <label class="slider"><span>Fuqia e pajisjeve</span><input type="range" min="0" max="8000" step="100" value="${load}" data-k="load"><output></output></label>
+      <div class="row"><span class="lbl">Provo</span><button class="btn sm" data-f="61">Mbingarkesë e rëndë: 14 kW (61 A)</button><button class="btn sm" data-f="250">Simulo qark të shkurtër (250 A)</button><button class="btn sm ghost" data-f="0" hidden>Kthehu te rrëshqitësi</button></div>
       <div class="row"><span class="lbl">Kablloja</span><div class="seg" data-g="cab">${CABLES.map((c, k) => `<button data-v="${k}">${c[0]}</button>`).join('')}</div></div>
       <div class="row"><span class="lbl">Siguresa</span><div class="seg" data-g="brk">${BREAKERS.map((b, k) => `<button data-v="${k}">B${b}</button>`).join('')}</div></div>
     </div><div id="s7m"></div><div id="s7c"></div>
-    <p class="muted small">Zonat sipas IEC 60898-1 (kurba B): deri 1,13 × In nuk hidhet brenda 1 ore · 1,45 × In hidhet brenda 1 ore · 2,55 × In brenda 1–60 s · 3–5 × In zona magnetike · nga 5 × In menjëherë (&lt; 0,1 s). Kapacitetet e kabllove janë të thjeshtuara.</p>`;
+    <p class="muted small">Zonat sipas IEC 60898-1 (kurba B): deri 1,13 × In nuk hidhet brenda 1 ore · 1,45 × In hidhet brenda 1 ore · 2,55 × In brenda 1–60 s · 3–5 × In zona magnetike · nga 5 × In menjëherë (&lt; 0,1 s). Kapacitetet e kabllove janë të thjeshtuara. 250 A është vlerë tipike e qarkut të shkurtër në fund të një qarku shtëpiak; vlera e vërtetë varet nga impedanca e rrjetit dhe e kabllos.</p>`;
   const draw = () => {
-    const i = load / 230, [cname, cap] = CABLES[cab], br = BREAKERS[brk];
+    const i = fault || load / 230, [cname, cap] = CABLES[cab], br = BREAKERS[brk];
+    el.querySelector('[data-f="0"]').hidden = !fault;
+    el.querySelectorAll('[data-f="61"], [data-f="250"]').forEach((b) => b.classList.toggle('primary', Number(b.dataset.f) === fault));
     const tz = tripZone(i, br);
     const tripped = tz.trips === true;
     const fast = tz.z >= 5;
     // the cable heats while current flows; a fast trip stops it before it warms up
     const heat = fast ? 0 : Math.min(1.6, Math.max(0, i / cap));
     const col = heat < 0.8 ? mix(C.ok, C.amber, heat / 0.8) : mix(C.amber, C.bad, (heat - 0.8) / 0.4);
-    el.querySelector('[data-k="load"] + output').textContent = `${load} W`;
+    el.querySelector('[data-k="load"] + output').textContent = fault ? '–' : `${load} W`;
     el.querySelectorAll('[data-g="cab"] button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === cab));
     el.querySelectorAll('[data-g="brk"] button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === brk));
     const y = 110, bx = 80, x0 = 110, x1 = 710;
@@ -446,7 +450,7 @@ function sim7(el) {
     } else s += tx((x0 + x1) / 2, y + 36, `kabllo ${cname} (mban rreth ${cap} A)`, { size: 14, anchor: 'middle', col: C.muted });
     s += tx((x0 + x1) / 2, y - 34, `Koha e hedhjes: ${tz.time}`, { size: 14, anchor: 'middle', weight: 700, col: tz.kind === 'ok' ? C.ok : tz.kind === 'warn' ? C.amber : C.bad });
     s += `<rect x="${x1 + 10}" y="${y - 45}" width="130" height="90" rx="10" fill="${C.sunk}" stroke="${C.line}"/>`;
-    s += tx(x1 + 75, y - 12, `${load} W`, { size: 18, anchor: 'middle', weight: 800 }) + tx(x1 + 75, y + 16, `${f(i, 1)} A · ${f(i / br, 2)} × In`, { size: 14, anchor: 'middle', col: C.info });
+    s += tx(x1 + 75, y - 12, fault === 250 ? 'Qark i shkurtër' : fault ? '14 kW' : `${load} W`, { size: fault === 250 ? 15 : 18, anchor: 'middle', weight: 800, col: fault === 250 ? C.bad : C.ink }) + tx(x1 + 75, y + 16, `${f(i, 1)} A · ${f(i / br, 2)} × In`, { size: 14, anchor: 'middle', col: C.info });
     el.querySelector('#s7').innerHTML = svg(900, 210, s, 'Kablloja dhe siguresa');
     el.querySelector('#s7m').innerHTML = status(tz.msg, tz.kind === 'bad' && tripped ? 'info' : tz.kind);
     let cmsg, ckind;
@@ -456,8 +460,10 @@ function sim7(el) {
     else { cmsg = `Kablloja ${cname} dhe siguresa B${br} përputhen: siguresa e mbron kabllon.`; ckind = 'ok'; }
     el.querySelector('#s7c').innerHTML = status(cmsg, ckind);
   };
-  el.addEventListener('input', (e) => { if (e.target.dataset.k === 'load') { load = Number(e.target.value); draw(); } });
+  el.addEventListener('input', (e) => { if (e.target.dataset.k === 'load') { load = Number(e.target.value); fault = null; draw(); } });
   el.addEventListener('click', (e) => {
+    const fb = e.target.closest('[data-f]');
+    if (fb) { fault = Number(fb.dataset.f) || null; draw(); return; }
     const b = e.target.closest('.seg button');
     if (!b) return;
     if (b.parentElement.dataset.g === 'cab') cab = Number(b.dataset.v);

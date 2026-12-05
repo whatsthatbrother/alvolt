@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.1 – 2026-12-05
+
+Stabilisation after the second audit (web only).
+
+- Simulator: multimeter function switch V~ / Ω (`ed.mmode`, follows the main switch by default). Supply terminals
+  read 230 V~ with the main switch off, with a warning; Ω is refused on any terminal at L or N potential
+  (`potentialAt()`), as EN 50110 requires isolating and proving dead first.
+- Simulator: the "Ndërro ndriçuesin" button is rendered next to the footer message too.
+- Model: `rcdTrip()` treats sockets as loaded (test plug) when L is live and N returns to N or PE; a socket with
+  L through the RCD and N before it trips with reason `socket`. Colour finding uses singular/plural.
+- Sim 7: presets 61 A (14 kW) and 250 A short circuit; 60 A would be only 3,75 × In for B16, not a sure
+  instantaneous trip.
+- Veglat: lengths and sections printed without rounding; ΔU % ≥ 100 % shows 0 V with an error.
+- Sim 12: zone 2 = Euclidean distance ≤ 0,60 m from zone 1, drawn with 0,60 m corner radius; "inside the tub"
+  falls back to wall height outside the tub.
+- Toolbar: LCD and V~/Ω switch always present (dimmed when idle), so the drawing does not move. Schematic
+  designations moved to free space beside the symbol.
+- Help reads the version from `version.json` (fallback 0.3.1).
+
 ## 0.3.0 – 2026-12-05
 
 Web app and site (the Windows build is still 0.1).
